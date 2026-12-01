@@ -1,0 +1,3456 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#DCEFFE">
+  <meta name="description"
+        content="ร้านหมามอยด์ บริการ ตัวอย่างงาน รีวิวและเครดิต">
+
+  <title>MOYED SHOP</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Nunito:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #568dbd;
+      --dark: #345b80;
+      --soft: #e8f5ff;
+      --border: #cce5f8;
+      --wall: none;
+      --white: #fff;
+      --shadow: 0 8px 30px #507da014;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Mitr', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--dark);
+      background: #e9f5ff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(230,245,255,.2),
+          rgba(235,247,255,.38)
+        ),
+        var(--wall);
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #82b7df;
+      outline-offset: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    svg.lucide {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+      vertical-align: middle;
+      stroke-width: 1.8;
+    }
+
+    .shell {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 1280px;
+      margin: auto;
+      padding: 18px clamp(14px, 4vw, 48px) 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      min-height: 46px;
+      margin-bottom: 12px;
+    }
+
+    .home {
+      flex: 1;
+      min-height: calc(100dvh - 150px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 38px;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .logo {
+      width: clamp(100px, 20vw, 156px);
+      height: clamp(100px, 20vw, 156px);
+      border-radius: 50%;
+      background: #fff;
+      border: 6px solid #ffffffc9;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo svg {
+      width: 55%;
+      height: 55%;
+      color: var(--primary);
+    }
+
+    .brand {
+      font-family: 'Nunito', sans-serif;
+      font-size: clamp(17px, 4vw, 27px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+
+    .headline {
+      font-size: clamp(24px, 5vw, 43px);
+      font-weight: 500;
+      line-height: 1.6;
+      max-width: 850px;
+      text-shadow: 0 2px 0 #ffffffcc;
+    }
+
+    .welcome-banner {
+      width: min(100%, 850px);
+      padding: clamp(20px, 5vw, 45px);
+      border: 3px solid #ffffffd9;
+      border-radius: 28px;
+      background: #ffffffdc;
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-banner h2 {
+      font-size: clamp(20px, 4vw, 35px);
+      font-weight: 500;
+      margin: 12px 0;
+    }
+
+    .welcome-banner p {
+      margin-top: 8px;
+      line-height: 1.8;
+    }
+
+    .banner-image {
+      width: min(100%, 850px);
+      border: 4px solid #fff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+
+    .banner-image img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--dark);
+      padding: 11px 20px;
+      border-radius: 999px;
+      min-height: 44px;
+      font-weight: 400;
+      transition:
+        transform .18s ease,
+        background .18s ease,
+        box-shadow .18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(.97);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 5px 15px #4477a02b;
+    }
+
+    .btn.danger {
+      background: #fff0f2;
+      color: #b74e62;
+      border-color: #f6d4dd;
+    }
+
+    .btn.small {
+      font-size: 13px;
+      padding: 8px 13px;
+      min-height: 37px;
+    }
+
+    .enter-btn {
+      width: min(85%, 360px);
+      font-size: 21px;
+      padding: 16px 25px;
+      margin-top: 6px;
+    }
+
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0 25px;
+    }
+
+    .site-header .logo {
+      width: 90px;
+      height: 90px;
+    }
+
+    .site-header h2 {
+      font-size: clamp(24px, 5vw, 35px);
+      font-weight: 500;
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      margin: 6px 0 28px;
+    }
+
+    .nav button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      background: #ffffffeb;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 13px 8px;
+      font-size: 15px;
+      font-weight: 400;
+      transition: .2s ease;
+    }
+
+    .nav button.active {
+      color: white;
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .page {
+      animation: fadeIn .25s ease both;
+      min-height: 300px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(23px, 4vw, 31px);
+      font-weight: 500;
+      margin: 12px 0 24px;
+    }
+
+    .category-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #fffffff0;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-size: 17px;
+      font-weight: 400;
+      margin: 0 0 16px;
+    }
+
+    .category {
+      margin-bottom: 32px;
+    }
+
+    .rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns:
+        clamp(195px, 29vw, 295px);
+      gap: 17px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: #a8cce7 transparent;
+      padding: 4px 3px 15px;
+    }
+
+    .rail > * {
+      scroll-snap-align: start;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #ffffffef;
+      border: 1px solid #fff;
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .card h3 {
+      font-weight: 500;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+
+    .card p {
+      font-size: 13px;
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
+
+    .card .btn {
+      margin-top: auto;
+    }
+
+    .price {
+      color: var(--primary);
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .media {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #eaf5ff;
+      border: 5px solid #d4eafa;
+      border-radius: 15px;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .media .placeholder {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      inset: 0;
+      color: #8cb4d4;
+    }
+
+    .media .placeholder svg {
+      width: 43px;
+      height: 43px;
+    }
+
+    .media img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .media img:not([src]) {
+      opacity: 0;
+    }
+
+    .panel {
+      padding: clamp(17px, 4vw, 30px);
+      border: 1px solid #fff;
+      border-radius: 25px;
+      background: #ffffffee;
+      box-shadow: var(--shadow);
+    }
+
+    .review-form {
+      max-width: 760px;
+      margin: auto auto 30px;
+      display: grid;
+      gap: 15px;
+    }
+
+    .review-form h3 {
+      text-align: center;
+      font-size: 19px;
+      font-weight: 400;
+      margin: 2px 0 6px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 13px;
+      min-width: 0;
+    }
+
+    .field > label, .field-label {
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    input:not([type=checkbox]):not([type=radio]),
+    select, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      background: #f8fcff;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      min-height: 45px;
+      outline-offset: 2px;
+    }
+
+    input[type=color] {
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 105px;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #94a9bd;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      color: #c9d7e3;
+      transition: transform .2s ease;
+    }
+
+    .star-btn svg {
+      width: clamp(29px, 7vw, 43px);
+      height: clamp(29px, 7vw, 43px);
+    }
+
+    .star-btn.selected {
+      color: #e9af31;
+    }
+
+    .star-btn.selected svg {
+      fill: #ffdb65;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .rating-display {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      color: #d3dde6;
+    }
+
+    .rating-display svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .rating-display .gold {
+      color: #e9af31;
+    }
+
+    .rating-display .gold svg {
+      fill: #ffdb65;
+    }
+
+    .file-label {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      cursor: pointer;
+      background: #f4faff;
+      border: 2px dashed #b8d8ef;
+      border-radius: 17px;
+      min-height: 70px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .file-input {
+      position: absolute;
+      width: 1px !important;
+      height: 1px !important;
+      min-height: 1px !important;
+      padding: 0 !important;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .file-preview {
+      max-width: 200px;
+      max-height: 160px;
+      margin: 8px auto;
+      border-radius: 14px;
+      object-fit: contain;
+    }
+
+    .contact-list {
+      max-width: 860px;
+      margin: auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns:
+        clamp(85px, 26vw, 180px) 1fr;
+      align-items: center;
+      gap: clamp(13px, 4vw, 30px);
+      padding: clamp(15px, 4vw, 27px);
+      border: 3px solid #fff;
+      border-radius: 30px;
+      background: #d9edfcf2;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .contact-card h3 {
+      font-weight: 500;
+      font-size: clamp(17px, 3vw, 23px);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-card p {
+      margin: 7px 0 15px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .empty {
+      padding: 35px 18px;
+      border-radius: 20px;
+      background: #ffffffdc;
+      border: 1px dashed #b8d8ee;
+      text-align: center;
+      color: #6889a6;
+    }
+
+    .empty svg {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 12px;
+    }
+
+    .notice {
+      padding: 14px;
+      border-radius: 15px;
+      background: #fff;
+      border: 1px solid var(--border);
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      border: 3px solid #cde4f8;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 35px 0 4px;
+      text-align: center;
+      color: #597d9e;
+      font-family: 'Nunito', 'Mitr', sans-serif;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      padding: 0;
+      color: var(--dark);
+      border: 3px solid #fff;
+      border-radius: 26px;
+      background: #f5fbff;
+      box-shadow: 0 20px 90px #335c8050;
+      width: min(calc(100% - 24px), 480px);
+      max-height: calc(100dvh - 30px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    dialog[open] {
+      animation: fadeIn .2s ease both;
+    }
+
+    dialog::backdrop {
+      background: #34587965;
+    }
+
+    .dialog-body {
+      padding: clamp(17px, 4vw, 29px);
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dialog-header h2 {
+      font-weight: 500;
+      font-size: 21px;
+    }
+
+    .icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 39px;
+      height: 39px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--soft);
+    }
+
+    #adminDialog {
+      width: min(calc(100% - 18px), 1050px);
+      max-height: calc(100dvh - 20px);
+    }
+
+    #editorDialog {
+      width: min(calc(100% - 18px), 650px);
+    }
+
+    #imageDialog {
+      width: min(calc(100% - 18px), 900px);
+    }
+
+    #imageDialog img {
+      width: 100%;
+      max-height: 76dvh;
+      object-fit: contain;
+      border-radius: 17px;
+    }
+
+    .admin-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 16px 0 24px;
+    }
+
+    .admin-nav button.active {
+      background: var(--primary);
+      color: white;
+      border-color: transparent;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .admin-toolbar h3 {
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    .admin-row {
+      display: grid;
+      grid-template-columns: 65px minmax(0,1fr) auto;
+      gap: 13px;
+      align-items: center;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .admin-row h4 {
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-row p {
+      font-size: 12px;
+      color: #7190aa;
+      overflow-wrap: anywhere;
+    }
+
+    .row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 400;
+      border-radius: 999px;
+      background: #edf3f8;
+      color: #607b92;
+      padding: 4px 10px;
+      margin-top: 5px;
+    }
+
+    .status.published {
+      background: #e7f6ed;
+      color: #347951;
+    }
+
+    .status.pending {
+      background: #fff3dc;
+      color: #976b22;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px 18px;
+    }
+
+    .setting-image {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 1000;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 26px);
+      padding: 14px 22px;
+      border: 2px solid #fff;
+      border-radius: 18px;
+      color: #fff;
+      background: #426e95;
+      box-shadow: 0 8px 24px #31516b30;
+      text-align: center;
+    }
+
+    .toast.error {
+      background: #ab526c;
+    }
+
+    .form-message {
+      font-size: 13px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: #e5f2fc;
+      overflow-wrap: anywhere;
+    }
+
+    .form-message.error {
+      background: #fff0f3;
+      color: #ac4762;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    input[type=checkbox] {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .honeypot {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .preline {
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 600px) {
+      .shell {
+        padding: 12px 13px 22px;
+      }
+
+      .nav {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .nav button {
+        padding: 10px 7px;
+        font-size: 12px;
+      }
+
+      .rail {
+        grid-auto-columns: 72%;
+        gap: 13px;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+      }
+
+      .card {
+        padding: 9px;
+        border-radius: 17px;
+      }
+
+      .card h3 {
+        font-size: 14px;
+      }
+
+      .card p {
+        font-size: 12px;
+      }
+
+      .admin-row {
+        grid-template-columns: 50px minmax(0,1fr);
+      }
+
+      .row-actions {
+        grid-column: 1 / -1;
+      }
+
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        border-radius: 22px;
+      }
+
+      .home {
+        gap: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="shell">
+
+  <!-- ==================== TOP BAR ==================== -->
+
+  <header class="topbar">
+    <button class="btn small"
+            id="backButton"
+            data-page="home"
+            hidden>
+      <i data-lucide="arrow-left"></i>
+      ย้อนกลับ
+    </button>
+
+    <div class="flex-1"></div>
+
+    <button class="btn small" id="adminButton">
+      <i data-lucide="shield-check"></i>
+      ระบบหลังบ้าน
+    </button>
+  </header>
+
+  <div class="notice" id="loadNotice" hidden></div>
+
+  <!-- ==================== HOME ==================== -->
+
+  <section class="home" id="homePage">
+
+    <div class="logo" id="homeLogo">
+      <i data-lucide="paw-print"></i>
+    </div>
+
+    <div>
+      <div class="brand" id="homeBrand">MOYED SHOP</div>
+      <h1 class="headline mt-3" id="headline">
+        เว็บแสดงบริการ ตัวอย่างงาน รีวิวและเครดิต
+      </h1>
+    </div>
+
+    <div id="homeBanner" class="w-full flex justify-center">
+      <div class="welcome-banner">
+        <i data-lucide="heart-handshake"></i>
+        <h2>ยินดีต้อนรับสู่ร้านหมามอยด์</h2>
+        <p>บริการด้วยใจ ใส่ใจทุกรายละเอียด</p>
+      </div>
+    </div>
+
+    <button class="btn primary enter-btn"
+            data-page="services">
+      <span id="enterText">เข้าสู่เว็บไซต์</span>
+      <i data-lucide="arrow-right"></i>
+    </button>
+  </section>
+
+  <!-- ==================== MAIN WEBSITE ==================== -->
+
+  <main id="mainPage" hidden>
+
+    <header class="site-header">
+      <div class="logo" id="mainLogo">
+        <i data-lucide="paw-print"></i>
+      </div>
+
+      <h2 id="shopName">ร้านหมามอยด์</h2>
+      <div class="brand" id="mainBrand">MOYED SHOP</div>
+    </header>
+
+    <nav class="nav" aria-label="เมนูหลัก">
+      <button data-page="services">
+        <i data-lucide="layout-grid"></i>
+        <span id="navServices">บริการทั้งหมด</span>
+      </button>
+
+      <button data-page="credits">
+        <i data-lucide="images"></i>
+        <span id="navCredits">เครดิตและผลงาน</span>
+      </button>
+
+      <button data-page="reviews">
+        <i data-lucide="star"></i>
+        <span id="navReviews">รีวิวจากลูกค้า</span>
+      </button>
+
+      <button data-page="contacts">
+        <i data-lucide="message-circle"></i>
+        <span id="navContacts">ติดต่อร้าน</span>
+      </button>
+    </nav>
+
+    <!-- SERVICES -->
+
+    <section class="page" id="servicesPage" hidden>
+      <h2 class="section-title" id="servicesTitle">
+        บริการทั้งหมด
+      </h2>
+      <div id="servicesList"></div>
+    </section>
+
+    <!-- CREDITS -->
+
+    <section class="page" id="creditsPage" hidden>
+      <h2 class="section-title" id="creditsTitle">
+        ตัวอย่างงานและเครดิต
+      </h2>
+      <div class="card-grid" id="creditsList"></div>
+    </section>
+
+    <!-- REVIEWS -->
+
+    <section class="page" id="reviewsPage" hidden>
+
+      <h2 class="section-title" id="reviewsTitle">
+        รีวิวจากลูกค้า
+      </h2>
+
+      <form class="panel review-form" id="reviewForm">
+
+        <h3 id="reviewPrompt">
+          รบกวนเขียนรีวิวให้เค้าหน่อยค้าบ
+        </h3>
+
+        <input type="text"
+               name="name"
+               maxlength="80"
+               placeholder="ชื่อเล่น (ไม่บังคับ)"
+               aria-label="ชื่อเล่น">
+
+        <textarea name="message"
+                  required
+                  maxlength="1500"
+                  placeholder="เขียนรีวิวของคุณ"
+                  aria-label="ข้อความรีวิว"></textarea>
+
+        <div class="text-center">
+          <div class="stars" id="ratingStars"></div>
+          <p class="text-sm mt-2" id="ratingText">
+            กรุณาเลือกคะแนน
+          </p>
+        </div>
+
+        <label class="file-label" for="reviewImage">
+          <i data-lucide="image-up"></i>
+          <span id="reviewFileText">อัปโหลดรูปภาพ</span>
+        </label>
+
+        <input type="file"
+               id="reviewImage"
+               class="file-input"
+               accept="image/*">
+
+        <img id="reviewPreview"
+             class="file-preview"
+             alt="ตัวอย่างรูปรีวิว"
+             hidden>
+
+        <label class="consent">
+          <input type="checkbox"
+                 id="reviewConsent">
+          <span>
+            หากแนบรูปภาพ ข้าพเจ้ายินยอมให้ร้านแสดงรูปนี้
+            บนเว็บไซต์ และตรวจสอบแล้วว่าไม่มีข้อมูลส่วนตัว
+            หรือข้อมูลสำคัญของผู้อื่น
+          </span>
+        </label>
+
+        <div class="honeypot" aria-hidden="true">
+          <input name="website"
+                 tabindex="-1"
+                 autocomplete="off">
+        </div>
+
+        <div id="reviewMessage"
+             class="form-message"
+             role="status"
+             hidden></div>
+
+        <button type="submit" class="btn primary">
+          <i data-lucide="send"></i>
+          ส่งรีวิว
+        </button>
+
+      </form>
+
+      <h2 class="section-title">รีวิวทั้งหมด</h2>
+
+      <div class="text-center mb-5"
+           id="reviewSummary"></div>
+
+      <div class="card-grid" id="reviewsList"></div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="page" id="contactsPage" hidden>
+      <h2 class="section-title" id="contactTitle">
+        ช่องทางติดต่อ
+      </h2>
+      <div class="contact-list" id="contactsList"></div>
+    </section>
+
+  </main>
+
+  <footer id="footerText">
+    MOYED SHOP • Thank you for supporting us
+  </footer>
+
+</div>
+
+<!-- ==================== LOGIN DIALOG ==================== -->
+
+<dialog id="loginDialog">
+
+  <div class="dialog-body">
+
+    <div class="dialog-header">
+      <h2>เข้าสู่ระบบแอดมิน</h2>
+
+      <button class="icon-btn"
+              type="button"
+              data-close="loginDialog"
+              aria-label="ปิด">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="flex justify-center mb-5">
+      <div class="logo">
+        <i data-lucide="lock-keyhole"></i>
+      </div>
+    </div>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="adminPassword">รหัสผ่าน</label>
+        <input type="password"
+               id="adminPassword"
+               required
+               maxlength="128"
+               autocomplete="current-password"
+               placeholder="กรอกรหัสผ่านแอดมิน">
+      </div>
+
+      <div id="loginMessage"
+           class="form-message error mb-3"
+           role="alert"
+           hidden></div>
+
+      <button class="btn primary w-full" type="submit">
+        <i data-lucide="log-in"></i>
+        เข้าสู่ระบบ
+      </button>
+
+    </form>
+
+  </div>
+
+</dialog>
+
+<!-- ==================== ADMIN DIALOG ==================== -->
+
+<dialog id="adminDialog">
+
+  <div class="dialog-body">
+
+    <div class="dialog-header">
+      <div>
+        <h2>ระบบจัดการร้าน</h2>
+        <p class="text-xs mt-1">MOYED SHOP ADMIN</p>
+      </div>
+
+      <button class="icon-btn"
+              data-close="adminDialog"
+              aria-label="ปิดระบบจัดการ">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="flex gap-2 flex-wrap">
+
+      <button class="btn small" id="adminRefresh">
+        <i data-lucide="refresh-cw"></i>
+        รีเฟรชข้อมูล
+      </button>
+
+      <button class="btn small danger" id="logoutButton">
+        <i data-lucide="log-out"></i>
+        ออกจากระบบ
+      </button>
+
+    </div>
+
+    <div class="admin-nav" id="adminNav"></div>
+
+    <div id="adminContent"></div>
+
+  </div>
+
+</dialog>
+
+<!-- ==================== ITEM EDITOR ==================== -->
+
+<dialog id="editorDialog">
+
+  <div class="dialog-body">
+
+    <div class="dialog-header">
+
+      <h2 id="editorTitle">จัดการข้อมูล</h2>
+
+      <button class="icon-btn"
+              data-close="editorDialog"
+              aria-label="ปิด">
+        <i data-lucide="x"></i>
+      </button>
+
+    </div>
+
+    <form id="editorForm">
+
+      <div id="editorFields"></div>
+
+      <div id="editorMessage"
+           class="form-message error mb-3"
+           role="alert"
+           hidden></div>
+
+      <button class="btn primary w-full" type="submit">
+        <i data-lucide="save"></i>
+        บันทึกข้อมูล
+      </button>
+
+    </form>
+
+  </div>
+
+</dialog>
+
+<!-- ==================== IMAGE VIEWER ==================== -->
+
+<dialog id="imageDialog">
+
+  <div class="dialog-body">
+
+    <div class="dialog-header">
+      <h2>รูปภาพ</h2>
+
+      <button class="icon-btn"
+              data-close="imageDialog"
+              aria-label="ปิดรูปภาพ">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="loading" id="imageLoading" hidden>
+      <span class="spinner"></span>
+      กำลังโหลดรูปภาพ
+    </div>
+
+    <img id="fullImage" alt="รูปภาพขนาดใหญ่">
+
+    <div id="imageError"
+         class="form-message error"
+         hidden></div>
+
+  </div>
+
+</dialog>
+
+<!-- ==================== CONFIRM DIALOG ==================== -->
+
+<dialog id="confirmDialog">
+
+  <div class="dialog-body text-center">
+
+    <div class="flex justify-center mb-4">
+      <i data-lucide="alert-circle"></i>
+    </div>
+
+    <h2 class="text-xl font-medium mb-3">
+      ยืนยันการดำเนินการ
+    </h2>
+
+    <p id="confirmText" class="mb-6"></p>
+
+    <div class="flex gap-3 justify-center">
+      <button class="btn"
+              data-close="confirmDialog">
+        ยกเลิก
+      </button>
+
+      <button class="btn danger" id="confirmButton">
+        ยืนยัน
+      </button>
+    </div>
+
+    <div id="confirmMessage"
+         class="form-message error mt-3"
+         hidden></div>
+
+  </div>
+
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+
+/* ===================================================
+   API CONFIGURATION
+   แก้เฉพาะ URL ด้านล่าง
+   =================================================== */
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbwLJK2wNyKAGRe_ocRvqPQWZ0cIsjZwyrw2svF6SLBQkcFIzygu7snal38HjY5_bEQZ4A/exec';
+
+/* ==================== DEFAULT DATA ==================== */
+
+const DEFAULT_SETTINGS = {
+  shopName: 'ร้านหมามอยด์',
+  brandName: 'MOYED SHOP',
+  headline: 'เว็บแสดงบริการ ตัวอย่างงาน รีวิวและเครดิต',
+  welcome: 'ยินดีต้อนรับสู่ร้านหมามอยด์',
+  description: 'บริการด้วยใจ ใส่ใจทุกรายละเอียด',
+  enterText: 'เข้าสู่เว็บไซต์',
+  servicesTitle: 'บริการทั้งหมด',
+  creditsTitle: 'ตัวอย่างงานและเครดิต',
+  reviewsTitle: 'รีวิวจากลูกค้า',
+  reviewPrompt: 'รบกวนเขียนรีวิวให้เค้าหน่อยค้าบ',
+  contactTitle: 'ช่องทางติดต่อ',
+  footer: 'MOYED SHOP • Thank you for supporting us',
+  primaryColor: '#568DBD',
+  background: 'https://i.postimg.cc/N018jyMS/6F7E121D-B81B-42E3-9273-7FC0AAB3D4C9.png',
+  logo: 'https://i.postimg.cc/RFZ3xqng/IMG-8318.jpg',
+  banner: '',
+  autoPublish: 'no'
+};
+
+const ADMIN_TABS = [
+  ['services', 'สินค้าและบริการ', 'package'],
+  ['categories', 'หมวดหมู่', 'layers'],
+  ['credits', 'เครดิตและผลงาน', 'images'],
+  ['reviews', 'รีวิวลูกค้า', 'star'],
+  ['contacts', 'ช่องทางติดต่อ', 'message-circle'],
+  ['settings', 'ตั้งค่าหน้าเว็บ', 'settings'],
+  ['security', 'รหัสผ่าน', 'shield']
+];
+
+let publicData = {
+  settings: { ...DEFAULT_SETTINGS },
+  categories: [],
+  services: [],
+  credits: [],
+  reviews: [],
+  contacts: []
+};
+
+let adminData = null;
+let adminToken = '';
+let currentPage = 'home';
+let adminTab = 'services';
+let editorTable = '';
+let editorId = '';
+let selectedRating = 0;
+let confirmAction = null;
+let toastTimer;
+let wallVersion = 0;
+let imageViewVersion = 0;
+let publicRequest = 0;
+let dataReady = false;
+
+/* ==================== HELPERS ==================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]
+  );
+}
+
+const esc = escapeHTML;
+
+function icon(name) {
+  return `<i data-lucide="${esc(name)}"></i>`;
+}
+
+function refreshIcons() {
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(String(value));
+
+    return url.protocol === 'https:'
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
+function setText(id, value) {
+  $(id).textContent = value ?? '';
+}
+
+function showDialog(id) {
+  const dialog = $(id);
+
+  if (!dialog.open) {
+    dialog.showModal();
+  }
+
+  refreshIcons();
+}
+
+function closeDialog(id) {
+  if ($(id).open) {
+    $(id).close();
+  }
+}
+
+function message(id, text = '', error = false) {
+  const el = $(id);
+
+  if (!el) return;
+
+  el.textContent = text;
+  el.hidden = !text;
+  el.classList.toggle('error', error);
+}
+
+function notify(text, error = false) {
+  const toast = $('toast');
+
+  toast.textContent = text;
+  toast.classList.toggle('error', error);
+  toast.hidden = false;
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 4200);
+}
+
+async function busy(button, callback, label = 'กำลังดำเนินการ...') {
+  const original = button.innerHTML;
+
+  button.disabled = true;
+  button.textContent = label;
+
+  try {
+    return await callback();
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+    refreshIcons();
+  }
+}
+
+function emptyState(text = 'ยังไม่มีข้อมูล') {
+  return `
+    <div class="empty col-span-full">
+      ${icon('inbox')}
+      <p>${esc(text)}</p>
+    </div>
+  `;
+}
+
+/* ==================== FETCH API ==================== */
+
+async function api(action, payload = {}, auth = false) {
+  if (
+    !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/
+      .test(API_URL)
+  ) {
+    throw new Error(
+      'กรุณาตั้งค่า API_URL เป็นลิงก์ Web App ที่ลงท้ายด้วย /exec'
+    );
+  }
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    45000
+  );
+
+  try {
+    const body = {
+      ...payload,
+      action
+    };
+
+    if (auth) {
+      body.token = adminToken;
+    }
+
+    const response = await fetch(API_URL, {
+      method: 'POST',
+
+      // Simple request: ไม่ใช้ application/json
+      // เพื่อลดปัญหา CORS preflight กับ GAS
+      headers: {
+        'Content-Type': 'text/plain;charset=UTF-8'
+      },
+
+      body: JSON.stringify(body),
+      redirect: 'follow',
+      credentials: 'omit',
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        'เชื่อมต่อ API ไม่สำเร็จ (' + response.status + ')'
+      );
+    }
+
+    const raw = await response.text();
+    let result;
+
+    try {
+      result = JSON.parse(raw);
+    } catch {
+      throw new Error(
+        'API ไม่ได้ส่ง JSON กรุณาตรวจสอบ Deployment และสิทธิ์ Anyone'
+      );
+    }
+
+    if (!result.ok) {
+      throw new Error(
+        result.message || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์'
+      );
+    }
+
+    return result.data;
+
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      throw new Error(
+        'การเชื่อมต่อหมดเวลา หากกำลังบันทึก กรุณาตรวจสอบข้อมูลก่อนส่งซ้ำ'
+      );
+    }
+
+    if (error instanceof TypeError) {
+      throw new Error(
+        'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตและ Deployment'
+      );
+    }
+
+    throw error;
+
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ==================== IMAGE LOADING ==================== */
+
+const imageCache = new Map();
+const imageQueue = [];
+let activeImageRequests = 0;
+
+function runImageQueue() {
+  while (
+    activeImageRequests < 3 &&
+    imageQueue.length
+  ) {
+    const job = imageQueue.shift();
+
+    activeImageRequests++;
+
+    api(
+      'getImage',
+      { id: job.id, token: job.token }
+    )
+      .then(data => {
+        if (
+          typeof data.src !== 'string' ||
+          !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/
+            .test(data.src)
+        ) {
+          throw new Error('ข้อมูลรูปภาพไม่ถูกต้อง');
+        }
+
+        job.resolve(data.src);
+      })
+      .catch(job.reject)
+      .finally(() => {
+        activeImageRequests--;
+        runImageQueue();
+      });
+  }
+}
+
+function imageSource(ref) {
+  if (!ref) {
+    return Promise.reject(new Error('ไม่มีรูปภาพ'));
+  }
+
+  const external = safeURL(ref);
+
+  if (external) {
+    return Promise.resolve(external);
+  }
+
+  if (!/^[A-Za-z0-9_-]{15,150}$/.test(ref)) {
+    return Promise.reject(new Error('รูปภาพไม่ถูกต้อง'));
+  }
+
+  // แยกแคชรูปสาธารณะและรูปในระบบแอดมิน
+  const key = (adminToken || 'public') + ':' + ref;
+
+  if (imageCache.has(key)) {
+    return imageCache.get(key);
+  }
+
+  const promise = new Promise((resolve, reject) => {
+    imageQueue.push({
+      id: ref,
+      token: adminToken,
+      resolve,
+      reject
+    });
+
+    runImageQueue();
+  });
+
+  imageCache.set(key, promise);
+
+  promise.catch(() => {
+    imageCache.delete(key);
+  });
+
+  return promise;
+}
+
+async function loadImage(img) {
+  if (!img.isConnected || img.dataset.loaded) {
+    return;
+  }
+
+  img.dataset.loaded = 'yes';
+
+  try {
+    const src = await imageSource(img.dataset.ref);
+
+    if (!img.isConnected) return;
+
+    img.onerror = () => {
+      img.hidden = true;
+    };
+
+    img.src = src;
+  } catch {
+    img.hidden = true;
+  }
+}
+
+const observer = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          loadImage(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '180px'
+    })
+  : null;
+
+function mountImages(root = document) {
+  root
+    .querySelectorAll('img[data-ref]:not([data-loaded])')
+    .forEach(img => {
+      if (observer) {
+        observer.observe(img);
+      } else {
+        loadImage(img);
+      }
+    });
+}
+
+function media(ref, title = '', viewable = true) {
+  const content = `
+    <span class="placeholder">
+      ${icon('image')}
+    </span>
+    ${ref ? `
+      <img data-ref="${esc(ref)}"
+           alt="${esc(title)}"
+           decoding="async">
+    ` : ''}
+  `;
+
+  if (ref && viewable) {
+    return `
+      <button type="button"
+              class="media"
+              data-view="${esc(ref)}"
+              aria-label="ดูรูป ${esc(title)}">
+        ${content}
+      </button>
+    `;
+  }
+
+  return `<div class="media">${content}</div>`;
+}
+
+/* ==================== IMAGE COMPRESSION ==================== */
+
+async function compressImage(file, maxSide = 1400) {
+  if (!file || !file.size) return '';
+
+  if (file.size > 25 * 1024 * 1024) {
+    throw new Error('กรุณาเลือกรูปขนาดไม่เกิน 25 MB');
+  }
+
+  if (
+    file.type &&
+    !file.type.startsWith('image/')
+  ) {
+    throw new Error('กรุณาเลือกไฟล์รูปภาพ');
+  }
+
+  const objectURL = URL.createObjectURL(file);
+
+  try {
+    const img = new Image();
+
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+
+      img.onerror = () => reject(
+        new Error(
+          'เปิดรูปไม่ได้ กรุณาใช้ JPG, PNG หรือ WEBP'
+        )
+      );
+
+      img.src = objectURL;
+    });
+
+    const ratio = Math.min(
+      1,
+      maxSide / Math.max(
+        img.naturalWidth,
+        img.naturalHeight
+      )
+    );
+
+    let width = Math.max(
+      1,
+      Math.round(img.naturalWidth * ratio)
+    );
+
+    let height = Math.max(
+      1,
+      Math.round(img.naturalHeight * ratio)
+    );
+
+    const canvas = document.createElement('canvas');
+
+    let quality = .86;
+
+    for (let attempt = 0; attempt < 16; attempt++) {
+      canvas.width = width;
+      canvas.height = height;
+
+      const ctx = canvas.getContext('2d');
+
+      if (!ctx) {
+        throw new Error('อุปกรณ์ไม่รองรับการประมวลผลรูปภาพ');
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const result = canvas.toDataURL(
+        'image/jpeg',
+        quality
+      );
+
+      const base64 = result.split(',')[1] || '';
+      const approximateBytes = base64.length * .75;
+
+      if (
+        result.startsWith('data:image/jpeg;base64,') &&
+        approximateBytes <= 295000
+      ) {
+        return result;
+      }
+
+      if (quality > .46) {
+        quality -= .10;
+      } else {
+        width = Math.max(1, Math.floor(width * .8));
+        height = Math.max(1, Math.floor(height * .8));
+        quality = .80;
+      }
+    }
+
+    throw new Error('ไม่สามารถย่อขนาดรูปภาพได้');
+
+  } finally {
+    URL.revokeObjectURL(objectURL);
+  }
+}
+
+function previewFile(input, target, label) {
+  const preview = $(target);
+  const file = input.files[0];
+
+  if (preview.dataset.objectUrl) {
+    URL.revokeObjectURL(preview.dataset.objectUrl);
+    delete preview.dataset.objectUrl;
+  }
+
+  if (!file) {
+    preview.hidden = true;
+    preview.removeAttribute('src');
+
+    if (label) {
+      setText(label, 'อัปโหลดรูปภาพ');
+    }
+
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+
+  preview.dataset.objectUrl = url;
+  preview.src = url;
+  preview.hidden = false;
+
+  if (label) {
+    setText(label, file.name);
+  }
+}
+
+/* ==================== PUBLIC WEBSITE ==================== */
+
+async function loadPublic() {
+  const requestNumber = ++publicRequest;
+
+  try {
+    const data = await api('getPublic');
+
+    if (requestNumber !== publicRequest) return;
+
+    publicData = data;
+    dataReady = true;
+    $('loadNotice').hidden = true;
+
+    renderPublic();
+
+  } catch (error) {
+    if (requestNumber !== publicRequest) return;
+
+    $('loadNotice').hidden = false;
+
+    $('loadNotice').innerHTML = `
+      <p>${esc(error.message)}</p>
+      <button class="btn small mt-3" data-retry-public>
+        ${icon('refresh-cw')} ลองเชื่อมต่อใหม่
+      </button>
+    `;
+
+    refreshIcons();
+
+    if (!dataReady) {
+      renderPublic();
+    }
+  }
+}
+
+function renderLogo(container, ref) {
+  $(container).innerHTML = ref
+    ? `<img data-ref="${esc(ref)}"
+            alt="โลโก้ร้าน"
+            decoding="async">`
+    : icon('paw-print');
+}
+
+async function applyBackground(ref) {
+  const version = ++wallVersion;
+
+  if (!ref) {
+    document.documentElement.style.setProperty(
+      '--wall', 'none'
+    );
+    return;
+  }
+
+  try {
+    const src = await imageSource(ref);
+
+    if (version !== wallVersion) return;
+
+    document.documentElement.style.setProperty(
+      '--wall',
+      'url(' + JSON.stringify(src) + ')'
+    );
+
+  } catch {
+    if (version === wallVersion) {
+      document.documentElement.style.setProperty(
+        '--wall', 'none'
+      );
+    }
+  }
+}
+
+function renderPublic() {
+  const s = {
+    ...DEFAULT_SETTINGS,
+    ...publicData.settings
+  };
+
+  const primary = /^#[0-9a-f]{6}$/i.test(s.primaryColor)
+    ? s.primaryColor
+    : DEFAULT_SETTINGS.primaryColor;
+
+  document.documentElement.style.setProperty(
+    '--primary', primary
+  );
+
+  document.title =
+    (s.shopName || 'ร้านหมามอยด์') + ' | ' +
+    (s.brandName || 'MOYED SHOP');
+
+  setText('homeBrand', s.brandName);
+  setText('mainBrand', s.brandName);
+  setText('headline', s.headline);
+  setText('shopName', s.shopName);
+  setText('enterText', s.enterText);
+  setText('footerText', s.footer);
+
+  setText('servicesTitle', s.servicesTitle);
+  setText('creditsTitle', s.creditsTitle);
+  setText('reviewsTitle', s.reviewsTitle);
+  setText('reviewPrompt', s.reviewPrompt);
+  setText('contactTitle', s.contactTitle);
+
+  setText('navServices', s.servicesTitle);
+  setText('navCredits', s.creditsTitle);
+  setText('navReviews', s.reviewsTitle);
+  setText('navContacts', s.contactTitle);
+
+  renderLogo('homeLogo', s.logo);
+  renderLogo('mainLogo', s.logo);
+
+  applyBackground(s.background);
+
+  $('homeBanner').innerHTML = s.banner
+    ? `
+      <div class="banner-image">
+        <img data-ref="${esc(s.banner)}"
+             alt="แบนเนอร์ร้าน">
+      </div>
+    `
+    : `
+      <div class="welcome-banner">
+        <div class="flex justify-center">
+          ${icon('heart-handshake')}
+        </div>
+
+        <h2>${esc(s.welcome)}</h2>
+        <p class="preline">${esc(s.description)}</p>
+
+        <div class="flex flex-wrap
+                    justify-center gap-4 mt-5 text-sm">
+          <span class="flex gap-2 items-center">
+            ${icon('package')} บริการ
+          </span>
+          <span class="flex gap-2 items-center">
+            ${icon('images')} ตัวอย่างงาน
+          </span>
+          <span class="flex gap-2 items-center">
+            ${icon('star')} รีวิวลูกค้า
+          </span>
+        </div>
+      </div>
+    `;
+
+  renderServices();
+  renderCredits();
+  renderReviews();
+  renderContacts();
+
+  refreshIcons();
+  mountImages();
+}
+
+function serviceCard(item) {
+  const link = safeURL(item.link);
+
+  return `
+    <article class="card">
+      ${media(item.image, item.title)}
+
+      <h3>${esc(item.title)}</h3>
+
+      ${item.description ? `
+        <p class="preline">${esc(item.description)}</p>
+      ` : ''}
+
+      ${item.price ? `
+        <div class="price">${esc(item.price)}</div>
+      ` : ''}
+
+      ${link ? `
+        <a class="btn primary small"
+           href="${esc(link)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          ${icon('message-circle')} สนใจบริการ
+        </a>
+      ` : `
+        <button class="btn small" data-page="contacts">
+          ${icon('message-circle')} สอบถามร้าน
+        </button>
+      `}
+    </article>
+  `;
+}
+
+function renderServices() {
+  const services = publicData.services || [];
+  const categories = publicData.categories || [];
+
+  const groups = categories.map(category => ({
+    title: category.title,
+    items: services.filter(
+      item => item.category === category.id
+    )
+  }));
+
+  const uncategorized = services.filter(item =>
+    !categories.some(c => c.id === item.category)
+  );
+
+  if (uncategorized.length) {
+    groups.push({
+      title: 'บริการอื่น ๆ',
+      items: uncategorized
+    });
+  }
+
+  $('servicesList').innerHTML = groups.length
+    ? groups.map(group => `
+        <section class="category">
+          <h3 class="category-title">
+            ${icon('folder-open')}
+            ${esc(group.title)}
+          </h3>
+
+          ${group.items.length ? `
+            <div class="rail">
+              ${group.items.map(serviceCard).join('')}
+            </div>
+          ` : emptyState('ยังไม่มีบริการในหมวดนี้')}
+        </section>
+      `).join('')
+    : emptyState(
+        dataReady
+          ? 'ยังไม่มีบริการในขณะนี้'
+          : 'กำลังรอข้อมูลจากร้าน'
+      );
+}
+
+function renderCredits() {
+  const items = publicData.credits || [];
+
+  $('creditsList').innerHTML = items.length
+    ? items.map(item => `
+        <article class="card">
+          ${media(item.image, item.title)}
+          <h3>${esc(item.title)}</h3>
+          <p class="preline">${esc(item.description)}</p>
+        </article>
+      `).join('')
+    : emptyState('ยังไม่มีตัวอย่างงานและเครดิต');
+}
+
+function ratingHTML(value) {
+  const rating = Number(value || 0);
+
+  return `
+    <div class="rating-display"
+         aria-label="${rating} จาก 5 ดาว">
+      ${Array.from({ length: 5 }, (_, index) => `
+        <span class="${index < rating ? 'gold' : ''}">
+          ${icon('star')}
+        </span>
+      `).join('')}
+    </div>
+  `;
+}
+
+function displayDate(value) {
+  if (!value) return '';
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  return date.toLocaleDateString('th-TH', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+function renderReviews() {
+  const reviews = publicData.reviews || [];
+
+  if (reviews.length) {
+    const average = reviews.reduce(
+      (sum, item) => sum + Number(item.rating || 0),
+      0
+    ) / reviews.length;
+
+    $('reviewSummary').innerHTML = `
+      <div class="inline-flex items-center gap-2
+                  bg-white rounded-full px-5 py-3">
+        ${icon('star')}
+        ${average.toFixed(1)} / 5
+        <span class="text-xs">
+          จาก ${reviews.length} รีวิว
+        </span>
+      </div>
+    `;
+  } else {
+    $('reviewSummary').textContent = '';
+  }
+
+  $('reviewsList').innerHTML = reviews.length
+    ? reviews.map(item => `
+        <article class="card">
+
+          <div class="flex items-center gap-2">
+            ${icon('user-round')}
+            <h3>${esc(item.name)}</h3>
+          </div>
+
+          ${ratingHTML(item.rating)}
+
+          <p class="preline">${esc(item.message)}</p>
+
+          ${item.image
+            ? media(item.image, 'รูปรีวิว')
+            : ''}
+
+          <p class="text-xs opacity-70">
+            ${esc(displayDate(item.created))}
+          </p>
+
+        </article>
+      `).join('')
+    : emptyState('ยังไม่มีรีวิวจากลูกค้า');
+}
+
+function renderContacts() {
+  const items = publicData.contacts || [];
+
+  $('contactsList').innerHTML = items.length
+    ? items.map(item => {
+        const link = safeURL(item.link);
+
+        return `
+          <article class="contact-card">
+            ${media(item.image, item.title)}
+
+            <div>
+              <h3>${esc(item.title)}</h3>
+
+              <p>${esc(item.subtitle)}</p>
+
+              ${link ? `
+                <a class="btn small"
+                   href="${esc(link)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  ${icon('external-link')}
+                  เข้าร้าน
+                </a>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('')
+    : emptyState('ร้านยังไม่ได้เพิ่มช่องทางติดต่อ');
+}
+
+/* ==================== NAVIGATION ==================== */
+
+function showPage(page) {
+  const allowed = [
+    'home',
+    'services',
+    'credits',
+    'reviews',
+    'contacts'
+  ];
+
+  if (!allowed.includes(page)) return;
+
+  currentPage = page;
+
+  $('homePage').hidden = page !== 'home';
+  $('mainPage').hidden = page === 'home';
+  $('backButton').hidden = page === 'home';
+
+  [
+    'services',
+    'credits',
+    'reviews',
+    'contacts'
+  ].forEach(key => {
+    $(key + 'Page').hidden = page !== key;
+  });
+
+  document.querySelectorAll('.nav [data-page]')
+    .forEach(button => {
+      const active = button.dataset.page === page;
+
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'auto'
+  });
+
+  mountImages();
+}
+
+/* ==================== CUSTOMER REVIEW ==================== */
+
+function setRating(value) {
+  selectedRating = Number(value);
+
+  $('ratingStars').innerHTML = Array.from(
+    { length: 5 },
+    (_, index) => {
+      const number = index + 1;
+
+      return `
+        <button type="button"
+                class="star-btn
+                  ${number <= selectedRating
+                    ? 'selected'
+                    : ''}"
+                data-rating="${number}"
+                aria-label="${number} ดาว"
+                aria-pressed="${number === selectedRating}">
+          ${icon('star')}
+        </button>
+      `;
+    }
+  ).join('');
+
+  setText(
+    'ratingText',
+    selectedRating
+      ? selectedRating + ' / 5 ดาว'
+      : 'กรุณาเลือกคะแนน'
+  );
+
+  refreshIcons();
+}
+
+$('reviewImage').addEventListener('change', event => {
+  previewFile(
+    event.target,
+    'reviewPreview',
+    'reviewFileText'
+  );
+});
+
+$('reviewForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const submit = form.querySelector('[type=submit]');
+
+  message('reviewMessage');
+
+  busy(submit, async () => {
+    try {
+      if (!selectedRating) {
+        throw new Error('กรุณาเลือกคะแนนรีวิว');
+      }
+
+      const file = $('reviewImage').files[0];
+      const consent = $('reviewConsent').checked;
+
+      if (file && !consent) {
+        throw new Error(
+          'กรุณายืนยันความยินยอมก่อนส่งรูปภาพ'
+        );
+      }
+
+      const formData = new FormData(form);
+
+      const imageData = file
+        ? await compressImage(file)
+        : '';
+
+      const result = await api('submitReview', {
+        name: formData.get('name'),
+        message: formData.get('message'),
+        website: formData.get('website'),
+        rating: selectedRating,
+        imageData,
+        consent
+      });
+
+      form.reset();
+
+      previewFile(
+        $('reviewImage'),
+        'reviewPreview',
+        'reviewFileText'
+      );
+
+      setRating(0);
+
+      message('reviewMessage', result.message);
+      notify(result.message);
+
+      await loadPublic();
+
+    } catch (error) {
+      message('reviewMessage', error.message, true);
+    }
+  }, 'กำลังส่งรีวิว...');
+});
+
+/* ==================== IMAGE VIEWER ==================== */
+
+async function openImage(ref) {
+  const version = ++imageViewVersion;
+
+  $('fullImage').removeAttribute('src');
+  $('imageLoading').hidden = false;
+  $('imageError').hidden = true;
+
+  showDialog('imageDialog');
+
+  try {
+    const src = await imageSource(ref);
+
+    if (version !== imageViewVersion) return;
+
+    $('fullImage').onerror = () => {
+      message('imageError', 'ไม่สามารถแสดงรูปภาพได้', true);
+    };
+
+    $('fullImage').src = src;
+
+  } catch (error) {
+    if (version !== imageViewVersion) return;
+    message('imageError', error.message, true);
+
+  } finally {
+    if (version === imageViewVersion) {
+      $('imageLoading').hidden = true;
+    }
+  }
+}
+
+/* ==================== ADMIN LOGIN ==================== */
+
+function clearAdmin() {
+  adminToken = '';
+  adminData = null;
+  imageCache.clear();
+
+  $('adminContent').innerHTML = '';
+  $('adminPassword').value = '';
+
+  closeDialog('editorDialog');
+  closeDialog('confirmDialog');
+  closeDialog('imageDialog');
+  closeDialog('adminDialog');
+}
+
+function handleAdminError(error) {
+  if (/เซสชันหมดอายุ/.test(error.message)) {
+    clearAdmin();
+
+    message(
+      'loginMessage',
+      error.message,
+      true
+    );
+
+    showDialog('loginDialog');
+  } else {
+    notify(error.message, true);
+  }
+}
+
+async function refreshAdminData() {
+  adminData = await api('getAdmin', {}, true);
+  renderAdmin();
+}
+
+$('adminButton').addEventListener('click', async () => {
+  if (!adminToken) {
+    message('loginMessage');
+    showDialog('loginDialog');
+    return;
+  }
+
+  showDialog('adminDialog');
+
+  try {
+    await refreshAdminData();
+  } catch (error) {
+    handleAdminError(error);
+  }
+});
+
+$('loginForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const button = event.currentTarget
+    .querySelector('[type=submit]');
+
+  message('loginMessage');
+
+  busy(button, async () => {
+    try {
+      const result = await api('login', {
+        password: $('adminPassword').value
+      });
+
+      adminToken = result.token;
+      $('adminPassword').value = '';
+
+      await refreshAdminData();
+
+      closeDialog('loginDialog');
+      showDialog('adminDialog');
+
+      notify('เข้าสู่ระบบเรียบร้อย');
+
+    } catch (error) {
+      adminToken = '';
+      message('loginMessage', error.message, true);
+    }
+  }, 'กำลังเข้าสู่ระบบ...');
+});
+
+$('logoutButton').addEventListener('click', event => {
+  busy(event.currentTarget, async () => {
+    try {
+      await api('logout', {}, true);
+    } catch {
+      // ล้างเซสชันฝั่งเบราว์เซอร์แม้เครือข่ายขัดข้อง
+    }
+
+    clearAdmin();
+    renderPublic();
+
+    notify('ออกจากระบบเรียบร้อย');
+  });
+});
+
+$('adminRefresh').addEventListener('click', event => {
+  busy(event.currentTarget, async () => {
+    try {
+      await Promise.all([
+        refreshAdminData(),
+        loadPublic()
+      ]);
+
+      notify('โหลดข้อมูลล่าสุดแล้ว');
+
+    } catch (error) {
+      handleAdminError(error);
+    }
+  });
+});
+
+/* ==================== ADMIN DASHBOARD ==================== */
+
+function statusLabel(status) {
+  return ({
+    published: 'เผยแพร่แล้ว',
+    hidden: 'ซ่อนอยู่',
+    pending: 'รออนุมัติ'
+  })[status] || 'ไม่เผยแพร่';
+}
+
+function adminLabel(table) {
+  return ADMIN_TABS.find(
+    item => item[0] === table
+  )?.[1] || table;
+}
+
+function renderAdmin() {
+  if (!adminData) return;
+
+  $('adminNav').innerHTML = ADMIN_TABS.map(
+    ([key, label, symbol]) => `
+      <button type="button"
+              class="btn small
+                ${adminTab === key ? 'active' : ''}"
+              data-admin-tab="${key}">
+        ${icon(symbol)}
+        ${esc(label)}
+        ${key === 'reviews' ? `
+          <span>
+            (${adminData.reviews.filter(
+              row => row.status === 'pending'
+            ).length})
+          </span>
+        ` : ''}
+      </button>
+    `
+  ).join('');
+
+  if (adminTab === 'settings') {
+    renderSettings();
+  } else if (adminTab === 'security') {
+    renderSecurity();
+  } else {
+    renderAdminList();
+  }
+
+  refreshIcons();
+  mountImages($('adminDialog'));
+}
+
+function renderAdminList() {
+  const rows = adminData[adminTab] || [];
+
+  $('adminContent').innerHTML = `
+    <div class="admin-toolbar">
+      <h3>${esc(adminLabel(adminTab))}
+          (${rows.length})</h3>
+
+      <button class="btn primary small" data-add-item>
+        ${icon('plus')}
+        เพิ่มรายการ
+      </button>
+    </div>
+
+    ${rows.length ? rows.map(row => `
+      <article class="admin-row">
+
+        ${media(
+          row.image,
+          row.title || row.name,
+          false
+        )}
+
+        <div>
+          <h4>${esc(row.title || row.name)}</h4>
+
+          <p>${esc(
+            row.message ||
+            row.description ||
+            row.subtitle ||
+            row.price ||
+            ''
+          ).slice(0, 160)}</p>
+
+          <span class="status ${esc(row.status)}">
+            ${esc(statusLabel(row.status))}
+          </span>
+        </div>
+
+        <div class="row-actions">
+
+          <button class="btn small"
+                  data-edit-item="${esc(row.id)}">
+            ${icon('pencil')}
+            แก้ไข
+          </button>
+
+          <button class="btn small danger"
+                  data-delete-item="${esc(row.id)}">
+            ${icon('trash-2')}
+            ลบ
+          </button>
+
+        </div>
+
+      </article>
+    `).join('') : emptyState('ยังไม่มีรายการ กดเพิ่มรายการได้เลย')}
+  `;
+}
+
+/* ==================== ADMIN FORM HELPERS ==================== */
+
+function inputField(
+  name,
+  label,
+  value = '',
+  type = 'text',
+  required = false
+) {
+  return `
+    <div class="field">
+      <label for="field-${esc(name)}">
+        ${esc(label)}
+      </label>
+
+      <input type="${esc(type)}"
+             id="field-${esc(name)}"
+             name="${esc(name)}"
+             value="${esc(value)}"
+             ${required ? 'required' : ''}
+             ${type === 'number' ? 'step="1"' : ''}
+             ${type === 'url'
+               ? 'placeholder="https://"'
+               : ''}>
+    </div>
+  `;
+}
+
+function textareaField(name, label, value = '', required = false) {
+  return `
+    <div class="field">
+      <label for="field-${esc(name)}">
+        ${esc(label)}
+      </label>
+
+      <textarea id="field-${esc(name)}"
+                name="${esc(name)}"
+                ${required ? 'required' : ''}>${esc(value)}</textarea>
+    </div>
+  `;
+}
+
+function selectField(name, label, options, selected) {
+  return `
+    <div class="field">
+      <label for="field-${esc(name)}">
+        ${esc(label)}
+      </label>
+
+      <select id="field-${esc(name)}"
+              name="${esc(name)}">
+
+        ${options.map(([value, title]) => `
+          <option value="${esc(value)}"
+            ${String(value) === String(selected)
+              ? 'selected'
+              : ''}>
+            ${esc(title)}
+          </option>
+        `).join('')}
+
+      </select>
+    </div>
+  `;
+}
+
+/* ==================== ITEM EDITOR ==================== */
+
+function openEditor(id = '') {
+  editorTable = adminTab;
+  editorId = id;
+
+  const row = id
+    ? adminData[editorTable].find(
+        item => item.id === id
+      )
+    : {};
+
+  if (!row) {
+    notify('ไม่พบรายการ', true);
+    return;
+  }
+
+  setText(
+    'editorTitle',
+    (id ? 'แก้ไข' : 'เพิ่ม') +
+      ' ' + adminLabel(editorTable)
+  );
+
+  let fields = '';
+
+  if (editorTable === 'reviews') {
+    fields += inputField('name', 'ชื่อลูกค้า', row.name);
+
+    fields += textareaField(
+      'message',
+      'ข้อความรีวิว',
+      row.message,
+      true
+    );
+
+    fields += selectField(
+      'rating',
+      'คะแนนรีวิว',
+      [1,2,3,4,5].map(n => [n, n + ' ดาว']),
+      row.rating || '5'
+    );
+
+  } else {
+    fields += inputField(
+      'title',
+      'ชื่อรายการ',
+      row.title,
+      'text',
+      true
+    );
+  }
+
+  if (editorTable === 'services') {
+    fields += selectField(
+      'category',
+      'หมวดหมู่สินค้า',
+      [
+        ['', 'ไม่ระบุหมวดหมู่'],
+        ...adminData.categories.map(
+          item => [item.id, item.title]
+        )
+      ],
+      row.category || ''
+    );
+
+    fields += textareaField(
+      'description',
+      'รายละเอียดบริการ',
+      row.description
+    );
+
+    fields += inputField(
+      'price',
+      'ราคา / ข้อความแสดงราคา',
+      row.price
+    );
+
+    fields += inputField(
+      'link',
+      'ลิงก์สั่งซื้อ (ไม่บังคับ)',
+      row.link,
+      'url'
+    );
+  }
+
+  if (editorTable === 'credits') {
+    fields += textareaField(
+      'description',
+      'รายละเอียดผลงาน',
+      row.description
+    );
+  }
+
+  if (editorTable === 'contacts') {
+    fields += textareaField(
+      'subtitle',
+      'รายละเอียด / ID ติดต่อ',
+      row.subtitle
+    );
+
+    fields += inputField(
+      'link',
+      'ลิงก์เข้าร้าน',
+      row.link,
+      'url'
+    );
+  }
+
+  if (editorTable !== 'categories') {
+    fields += `
+      <div class="field">
+
+        <label>รูปภาพรายการ</label>
+
+        ${row.image ? `
+          <div class="max-w-[160px] mx-auto">
+            ${media(row.image, 'รูปภาพเดิม')}
+          </div>
+        ` : ''}
+
+        <label class="file-label" for="editorImage">
+          ${icon('image-up')}
+          <span id="editorFileText">
+            อัปโหลดรูปภาพ
+          </span>
+        </label>
+
+        <input type="file"
+               accept="image/*"
+               class="file-input"
+               id="editorImage">
+
+        <img class="file-preview"
+             id="editorPreview"
+             alt="รูปภาพตัวอย่าง"
+             hidden>
+
+        ${row.image ? `
+          <label class="consent">
+            <input type="checkbox" id="removeImage">
+            ลบรูปภาพเดิมออกจากรายการ
+          </label>
+        ` : ''}
+
+      </div>
+    `;
+  }
+
+  fields += inputField(
+    'order',
+    'ลำดับการแสดง (เลขน้อยแสดงก่อน)',
+    row.order || '0',
+    'number'
+  );
+
+  const options = [
+    ['published', 'เผยแพร่บนเว็บไซต์'],
+    ['hidden', 'ซ่อนจากเว็บไซต์']
+  ];
+
+  if (editorTable === 'reviews') {
+    options.push(['pending', 'รออนุมัติ']);
+  }
+
+  fields += selectField(
+    'status',
+    'สถานะการเผยแพร่',
+    options,
+    row.status || 'published'
+  );
+
+  $('editorFields').innerHTML = fields;
+
+  message('editorMessage');
+
+  if ($('editorImage')) {
+    $('editorImage').addEventListener(
+      'change',
+      event => previewFile(
+        event.target,
+        'editorPreview',
+        'editorFileText'
+      )
+    );
+  }
+
+  showDialog('editorDialog');
+  mountImages($('editorDialog'));
+}
+
+$('editorForm').addEventListener('submit', event => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const button = form.querySelector('[type=submit]');
+
+  busy(button, async () => {
+    try {
+      message('editorMessage');
+
+      const item = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
+      item.id = editorId;
+
+      const file = $('editorImage')?.files[0];
+
+      const imageData = file
+        ? await compressImage(file)
+        : '';
+
+      const result = await api('saveItem', {
+        table: editorTable,
+        item,
+        imageData,
+        removeImage:
+          $('removeImage')?.checked || false
+      }, true);
+
+      closeDialog('editorDialog');
+
+      notify(result.message);
+
+      await Promise.all([
+        refreshAdminData(),
+        loadPublic()
+      ]);
+
+    } catch (error) {
+      if (/เซสชันหมดอายุ/.test(error.message)) {
+        handleAdminError(error);
+      } else {
+        message('editorMessage', error.message, true);
+        notify(error.message, true);
+      }
+    }
+  }, 'กำลังบันทึก...');
+});
+
+/* ==================== DELETE ITEM ==================== */
+
+function askConfirm(text, callback) {
+  setText('confirmText', text);
+  message('confirmMessage');
+
+  confirmAction = callback;
+
+  showDialog('confirmDialog');
+}
+
+function deleteItem(id) {
+  const table = adminTab;
+
+  askConfirm(
+    'ต้องการลบรายการนี้ออกจากระบบหรือไม่?',
+    async () => {
+      const result = await api('deleteItem', {
+        table,
+        id
+      }, true);
+
+      closeDialog('confirmDialog');
+      notify(result.message);
+
+      await Promise.all([
+        refreshAdminData(),
+        loadPublic()
+      ]);
+    }
+  );
+}
+
+$('confirmButton').addEventListener('click', event => {
+  if (!confirmAction) return;
+
+  busy(event.currentTarget, async () => {
+    try {
+      await confirmAction();
+      confirmAction = null;
+
+    } catch (error) {
+      if (/เซสชันหมดอายุ/.test(error.message)) {
+        handleAdminError(error);
+      } else {
+        message('confirmMessage', error.message, true);
+      }
+    }
+  });
+});
+
+/* ==================== WEBSITE SETTINGS ==================== */
+
+function renderSettings() {
+  const s = adminData.settings;
+
+  const fields = [
+    ['shopName', 'ชื่อร้านภาษาไทย'],
+    ['brandName', 'ชื่อแบรนด์'],
+    ['headline', 'หัวข้อหน้าแรก'],
+    ['welcome', 'ข้อความต้อนรับ'],
+    ['description', 'รายละเอียดหน้าแรก'],
+    ['enterText', 'ข้อความปุ่มเข้าเว็บ'],
+    ['servicesTitle', 'ชื่อเมนูบริการ'],
+    ['creditsTitle', 'ชื่อเมนูเครดิตและผลงาน'],
+    ['reviewsTitle', 'ชื่อเมนูรีวิว'],
+    ['reviewPrompt', 'ข้อความเชิญชวนให้รีวิว'],
+    ['contactTitle', 'ชื่อเมนูติดต่อ'],
+    ['footer', 'ข้อความท้ายเว็บไซต์']
+  ];
+
+  const imageSettings = [
+    ['logo', 'โลโก้ร้าน'],
+    ['background', 'พื้นหลังเว็บไซต์'],
+    ['banner', 'แบนเนอร์หน้าแรก']
+  ];
+
+  $('adminContent').innerHTML = `
+    <h3 class="text-lg font-medium mb-4">
+      ตั้งค่าหน้าเว็บไซต์
+    </h3>
+
+    <form id="settingsForm">
+
+      <div class="settings-grid">
+
+        ${fields.map(([key, label]) =>
+          key === 'description'
+            ? textareaField(key, label, s[key])
+            : inputField(key, label, s[key])
+        ).join('')}
+
+        ${inputField(
+          'primaryColor',
+          'สีหลักของเว็บไซต์',
+          /^#[0-9a-f]{6}$/i.test(s.primaryColor)
+            ? s.primaryColor
+            : '#568DBD',
+          'color'
+        )}
+
+        ${selectField(
+          'autoPublish',
+          'การเผยแพร่รีวิวลูกค้า',
+          [
+            ['no', 'ตรวจสอบและอนุมัติก่อนเผยแพร่'],
+            ['yes', 'เผยแพร่ทันที']
+          ],
+          s.autoPublish
+        )}
+
+      </div>
+
+      ${imageSettings.map(([key, label]) => `
+        <div class="setting-image">
+
+          <h4 class="font-medium mb-3">
+            ${esc(label)}
+          </h4>
+
+          ${s[key] ? `
+            <div class="max-w-[140px] mb-3">
+              ${media(s[key], label)}
+            </div>
+          ` : ''}
+
+          <div class="field">
+            <label for="setting-${key}">
+              รูปปัจจุบัน / URL (ไม่จำเป็นต้องแก้)
+            </label>
+
+            <input type="text"
+                   name="${key}"
+                   id="setting-${key}"
+                   value="${esc(s[key] || '')}">
+          </div>
+
+          <label class="file-label" for="upload-${key}">
+            ${icon('image-up')}
+            <span id="filename-${key}">
+              อัปโหลด${esc(label)}ใหม่
+            </span>
+          </label>
+
+          <input type="file"
+                 id="upload-${key}"
+                 class="file-input"
+                 accept="image/*">
+
+          <img class="file-preview"
+               id="preview-${key}"
+               alt="ตัวอย่าง${esc(label)}"
+               hidden>
+
+          <button type="button"
+                  class="btn small mt-3"
+                  data-clear-setting="${key}">
+            ${icon('trash-2')}
+            นำรูปออก
+          </button>
+
+        </div>
+      `).join('')}
+
+      <div id="settingsMessage"
+           class="form-message error mb-3"
+           hidden></div>
+
+      <button class="btn primary w-full" type="submit">
+        ${icon('save')}
+        บันทึกการตั้งค่าเว็บไซต์
+      </button>
+
+    </form>
+  `;
+
+  imageSettings.forEach(([key]) => {
+    $('upload-' + key).addEventListener('change', event => {
+      previewFile(
+        event.target,
+        'preview-' + key,
+        'filename-' + key
+      );
+    });
+  });
+
+  $('settingsForm').addEventListener(
+    'submit',
+    saveWebsiteSettings
+  );
+}
+
+async function saveWebsiteSettings(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const button = form.querySelector('[type=submit]');
+
+  await busy(button, async () => {
+    try {
+      message('settingsMessage');
+
+      const values = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
+      const images = {};
+
+      for (const key of ['logo', 'background', 'banner']) {
+        const file = $('upload-' + key).files[0];
+
+        if (file) {
+          images[key] = await compressImage(
+            file,
+            key === 'background' ? 1700 : 1400
+          );
+        }
+      }
+
+      const result = await api('saveSettings', {
+        values,
+        images
+      }, true);
+
+      notify(result.message);
+
+      await Promise.all([
+        refreshAdminData(),
+        loadPublic()
+      ]);
+
+    } catch (error) {
+      if (/เซสชันหมดอายุ/.test(error.message)) {
+        handleAdminError(error);
+      } else {
+        message('settingsMessage', error.message, true);
+      }
+    }
+  }, 'กำลังบันทึกเว็บไซต์...');
+}
+
+/* ==================== CHANGE PASSWORD ==================== */
+
+function renderSecurity() {
+  $('adminContent').innerHTML = `
+    <div class="panel">
+
+      <h3 class="text-lg font-medium mb-5">
+        เปลี่ยนรหัสผ่านแอดมิน
+      </h3>
+
+      <form id="passwordForm">
+
+        <div class="field">
+          <label for="oldPassword">รหัสผ่านเดิม</label>
+          <input type="password"
+                 id="oldPassword"
+                 required
+                 autocomplete="current-password">
+        </div>
+
+        <div class="field">
+          <label for="newPassword">รหัสผ่านใหม่</label>
+          <input type="password"
+                 id="newPassword"
+                 minlength="12"
+                 maxlength="128"
+                 required
+                 autocomplete="new-password">
+          <p class="text-xs">
+            ใช้รหัสผ่านอย่างน้อย 12 ตัวอักษร
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">
+            ยืนยันรหัสผ่านใหม่
+          </label>
+          <input type="password"
+                 id="confirmPassword"
+                 required
+                 autocomplete="new-password">
+        </div>
+
+        <div id="passwordMessage"
+             class="form-message error mb-3"
+             hidden></div>
+
+        <button class="btn primary" type="submit">
+          ${icon('shield-check')}
+          เปลี่ยนรหัสผ่าน
+        </button>
+
+      </form>
+    </div>
+  `;
+
+  $('passwordForm').addEventListener('submit', event => {
+    event.preventDefault();
+
+    const button = event.currentTarget
+      .querySelector('[type=submit]');
+
+    busy(button, async () => {
+      try {
+        const oldPassword = $('oldPassword').value;
+        const newPassword = $('newPassword').value;
+
+        if (newPassword !== $('confirmPassword').value) {
+          throw new Error('รหัสผ่านใหม่ไม่ตรงกัน');
+        }
+
+        const result = await api('changePassword', {
+          oldPassword,
+          newPassword
+        }, true);
+
+        clearAdmin();
+        showDialog('loginDialog');
+
+        message('loginMessage', result.message);
+
+      } catch (error) {
+        if (/เซสชันหมดอายุ/.test(error.message)) {
+          handleAdminError(error);
+        } else {
+          message('passwordMessage', error.message, true);
+        }
+      }
+    });
+  });
+}
+
+/* ==================== EVENT DELEGATION ==================== */
+
+document.addEventListener('click', event => {
+  const target = event.target.closest('button');
+
+  if (!target || target.disabled) return;
+
+  if (target.dataset.page) {
+    showPage(target.dataset.page);
+    return;
+  }
+
+  if (target.dataset.close) {
+    closeDialog(target.dataset.close);
+    return;
+  }
+
+  if (target.dataset.view) {
+    openImage(target.dataset.view);
+    return;
+  }
+
+  if (target.dataset.rating) {
+    setRating(target.dataset.rating);
+    return;
+  }
+
+  if (target.hasAttribute('data-retry-public')) {
+    busy(target, loadPublic);
+    return;
+  }
+
+  if (target.dataset.adminTab) {
+    adminTab = target.dataset.adminTab;
+    renderAdmin();
+    return;
+  }
+
+  if (target.hasAttribute('data-add-item')) {
+    openEditor();
+    return;
+  }
+
+  if (target.dataset.editItem) {
+    openEditor(target.dataset.editItem);
+    return;
+  }
+
+  if (target.dataset.deleteItem) {
+    deleteItem(target.dataset.deleteItem);
+    return;
+  }
+
+  if (target.dataset.clearSetting) {
+    const key = target.dataset.clearSetting;
+
+    $('setting-' + key).value = '';
+    $('upload-' + key).value = '';
+
+    previewFile(
+      $('upload-' + key),
+      'preview-' + key,
+      'filename-' + key
+    );
+
+    notify('กดบันทึกการตั้งค่าเพื่อนำรูปออก');
+  }
+});
+
+/* ==================== RESOURCE CLEANUP ==================== */
+
+$('editorDialog').addEventListener('close', () => {
+  const preview = $('editorPreview');
+
+  if (preview?.dataset.objectUrl) {
+    URL.revokeObjectURL(preview.dataset.objectUrl);
+  }
+
+  $('editorFields').innerHTML = '';
+});
+
+$('imageDialog').addEventListener('close', () => {
+  imageViewVersion++;
+  $('fullImage').removeAttribute('src');
+});
+
+$('confirmDialog').addEventListener('close', () => {
+  confirmAction = null;
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  refreshIcons();
+});
+
+/* ==================== START APPLICATION ==================== */
+
+renderPublic();
+setRating(0);
+showPage('home');
+loadPublic();
+
+</script>
+
+</body>
+</html>
