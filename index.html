@@ -2,1009 +2,831 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#DCEFFE">
-  <meta name="description"
-        content="ร้านหมามอยด์ บริการ ตัวอย่างงาน รีวิวและเครดิต">
-
-  <title>MOYED SHOP</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Lucide Icons -->
-  <script defer src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect"
-        href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Nunito:wght@400;600;700;800&display=swap"
-        rel="stylesheet">
-
-  <style>
-    :root {
-      --primary: #568dbd;
-      --dark: #345b80;
-      --soft: #e8f5ff;
-      --border: #cce5f8;
-      --wall: none;
-      --white: #fff;
-      --shadow: 0 8px 30px #507da014;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      font-family: 'Mitr', sans-serif;
-      font-weight: 300;
-      font-size: 15px;
-      color: var(--dark);
-      background: #e9f5ff;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(
-          180deg,
-          rgba(230,245,255,.2),
-          rgba(235,247,255,.38)
-        ),
-        var(--wall);
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-    }
-
-    button, input, textarea, select {
-      font: inherit;
-    }
-
-    button, a {
-      touch-action: manipulation;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .55;
-      cursor: wait;
-    }
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible,
-    select:focus-visible {
-      outline: 3px solid #82b7df;
-      outline-offset: 3px;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    svg.lucide {
-      width: 21px;
-      height: 21px;
-      flex-shrink: 0;
-      vertical-align: middle;
-      stroke-width: 1.8;
-    }
-
-    .shell {
-      min-height: 100dvh;
-      width: 100%;
-      max-width: 1280px;
-      margin: auto;
-      padding: 18px clamp(14px, 4vw, 48px) 24px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      min-height: 46px;
-      margin-bottom: 12px;
-    }
-
-    .home {
-      flex: 1;
-      min-height: calc(100dvh - 150px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 0 38px;
-      text-align: center;
-      gap: 22px;
-    }
-
-    .logo {
-      width: clamp(100px, 20vw, 156px);
-      height: clamp(100px, 20vw, 156px);
-      border-radius: 50%;
-      background: #fff;
-      border: 6px solid #ffffffc9;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-
-    .logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .logo svg {
-      width: 55%;
-      height: 55%;
-      color: var(--primary);
-    }
-
-    .brand {
-      font-family: 'Nunito', sans-serif;
-      font-size: clamp(17px, 4vw, 27px);
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--primary);
-    }
-
-    .headline {
-      font-size: clamp(24px, 5vw, 43px);
-      font-weight: 500;
-      line-height: 1.6;
-      max-width: 850px;
-      text-shadow: 0 2px 0 #ffffffcc;
-    }
-
-    .welcome-banner {
-      width: min(100%, 850px);
-      padding: clamp(20px, 5vw, 45px);
-      border: 3px solid #ffffffd9;
-      border-radius: 28px;
-      background: #ffffffdc;
-      box-shadow: var(--shadow);
-    }
-
-    .welcome-banner h2 {
-      font-size: clamp(20px, 4vw, 35px);
-      font-weight: 500;
-      margin: 12px 0;
-    }
-
-    .welcome-banner p {
-      margin-top: 8px;
-      line-height: 1.8;
-    }
-
-    .banner-image {
-      width: min(100%, 850px);
-      border: 4px solid #fff;
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      background: #fff;
-    }
-
-    .banner-image img {
-      width: 100%;
-      max-height: 440px;
-      object-fit: contain;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--dark);
-      padding: 11px 20px;
-      border-radius: 999px;
-      min-height: 44px;
-      font-weight: 400;
-      transition:
-        transform .18s ease,
-        background .18s ease,
-        box-shadow .18s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(.97);
-    }
-
-    .btn.primary {
-      background: var(--primary);
-      color: white;
-      border-color: transparent;
-      box-shadow: 0 5px 15px #4477a02b;
-    }
-
-    .btn.danger {
-      background: #fff0f2;
-      color: #b74e62;
-      border-color: #f6d4dd;
-    }
-
-    .btn.small {
-      font-size: 13px;
-      padding: 8px 13px;
-      min-height: 37px;
-    }
-
-    .enter-btn {
-      width: min(85%, 360px);
-      font-size: 21px;
-      padding: 16px 25px;
-      margin-top: 6px;
-    }
-
-    .site-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 0 25px;
-    }
-
-    .site-header .logo {
-      width: 90px;
-      height: 90px;
-    }
-
-    .site-header h2 {
-      font-size: clamp(24px, 5vw, 35px);
-      font-weight: 500;
-    }
-
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0,1fr));
-      gap: 12px;
-      margin: 6px 0 28px;
-    }
-
-    .nav button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 7px;
-      background: #ffffffeb;
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      padding: 13px 8px;
-      font-size: 15px;
-      font-weight: 400;
-      transition: .2s ease;
-    }
-
-    .nav button.active {
-      color: white;
-      background: var(--primary);
-      border-color: var(--primary);
-      box-shadow: var(--shadow);
-    }
-
-    .page {
-      animation: fadeIn .25s ease both;
-      min-height: 300px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(7px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: clamp(23px, 4vw, 31px);
-      font-weight: 500;
-      margin: 12px 0 24px;
-    }
-
-    .category-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: #fffffff0;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 24px;
-      font-size: 17px;
-      font-weight: 400;
-      margin: 0 0 16px;
-    }
-
-    .category {
-      margin-bottom: 32px;
-    }
-
-    .rail {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns:
-        clamp(195px, 29vw, 295px);
-      gap: 17px;
-      overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      scroll-snap-type: x proximity;
-      scrollbar-width: thin;
-      scrollbar-color: #a8cce7 transparent;
-      padding: 4px 3px 15px;
-    }
-
-    .rail > * {
-      scroll-snap-align: start;
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns:
-        repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #ffffffef;
-      border: 1px solid #fff;
-      border-radius: 22px;
-      padding: 13px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow: hidden;
-    }
-
-    .card h3 {
-      font-weight: 500;
-      font-size: 17px;
-      overflow-wrap: anywhere;
-    }
-
-    .card p {
-      font-size: 13px;
-      line-height: 1.85;
-      overflow-wrap: anywhere;
-    }
-
-    .card .btn {
-      margin-top: auto;
-    }
-
-    .price {
-      color: var(--primary);
-      font-size: 17px;
-      font-weight: 500;
-    }
-
-    .media {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #eaf5ff;
-      border: 5px solid #d4eafa;
-      border-radius: 15px;
-      overflow: hidden;
-      padding: 0;
-    }
-
-    .media .placeholder {
-      display: grid;
-      place-items: center;
-      position: absolute;
-      inset: 0;
-      color: #8cb4d4;
-    }
-
-    .media .placeholder svg {
-      width: 43px;
-      height: 43px;
-    }
-
-    .media img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #fff;
-    }
-
-    .media img:not([src]) {
-      opacity: 0;
-    }
-
-    .panel {
-      padding: clamp(17px, 4vw, 30px);
-      border: 1px solid #fff;
-      border-radius: 25px;
-      background: #ffffffee;
-      box-shadow: var(--shadow);
-    }
-
-    .review-form {
-      max-width: 760px;
-      margin: auto auto 30px;
-      display: grid;
-      gap: 15px;
-    }
-
-    .review-form h3 {
-      text-align: center;
-      font-size: 19px;
-      font-weight: 400;
-      margin: 2px 0 6px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-bottom: 13px;
-      min-width: 0;
-    }
-
-    .field > label, .field-label {
-      font-size: 14px;
-      font-weight: 400;
-    }
-
-    input:not([type=checkbox]):not([type=radio]),
-    select, textarea {
-      width: 100%;
-      padding: 12px 15px;
-      background: #f8fcff;
-      color: var(--dark);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      min-height: 45px;
-      outline-offset: 2px;
-    }
-
-    input[type=color] {
-      padding: 5px;
-      cursor: pointer;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 105px;
-    }
-
-    input::placeholder, textarea::placeholder {
-      color: #94a9bd;
-    }
-
-    .stars {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .star-btn {
-      background: transparent;
-      border: 0;
-      padding: 4px;
-      color: #c9d7e3;
-      transition: transform .2s ease;
-    }
-
-    .star-btn svg {
-      width: clamp(29px, 7vw, 43px);
-      height: clamp(29px, 7vw, 43px);
-    }
-
-    .star-btn.selected {
-      color: #e9af31;
-    }
-
-    .star-btn.selected svg {
-      fill: #ffdb65;
-    }
-
-    .star-btn:hover {
-      transform: scale(1.12);
-    }
-
-    .rating-display {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 3px;
-      color: #d3dde6;
-    }
-
-    .rating-display svg {
-      width: 19px;
-      height: 19px;
-    }
-
-    .rating-display .gold {
-      color: #e9af31;
-    }
-
-    .rating-display .gold svg {
-      fill: #ffdb65;
-    }
-
-    .file-label {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      cursor: pointer;
-      background: #f4faff;
-      border: 2px dashed #b8d8ef;
-      border-radius: 17px;
-      min-height: 70px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .file-input {
-      position: absolute;
-      width: 1px !important;
-      height: 1px !important;
-      min-height: 1px !important;
-      padding: 0 !important;
-      opacity: 0;
-      overflow: hidden;
-    }
-
-    .file-preview {
-      max-width: 200px;
-      max-height: 160px;
-      margin: 8px auto;
-      border-radius: 14px;
-      object-fit: contain;
-    }
-
-    .contact-list {
-      max-width: 860px;
-      margin: auto;
-      display: grid;
-      gap: 20px;
-    }
-
-    .contact-card {
-      display: grid;
-      grid-template-columns:
-        clamp(85px, 26vw, 180px) 1fr;
-      align-items: center;
-      gap: clamp(13px, 4vw, 30px);
-      padding: clamp(15px, 4vw, 27px);
-      border: 3px solid #fff;
-      border-radius: 30px;
-      background: #d9edfcf2;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .contact-card h3 {
-      font-weight: 500;
-      font-size: clamp(17px, 3vw, 23px);
-      overflow-wrap: anywhere;
-    }
-
-    .contact-card p {
-      margin: 7px 0 15px;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-    }
-
-    .empty {
-      padding: 35px 18px;
-      border-radius: 20px;
-      background: #ffffffdc;
-      border: 1px dashed #b8d8ee;
-      text-align: center;
-      color: #6889a6;
-    }
-
-    .empty svg {
-      width: 34px;
-      height: 34px;
-      margin: 0 auto 12px;
-    }
-
-    .notice {
-      padding: 14px;
-      border-radius: 15px;
-      background: #fff;
-      border: 1px solid var(--border);
-      margin-bottom: 15px;
-      text-align: center;
-    }
-
-    .loading {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      padding: 18px;
-    }
-
-    .spinner {
-      display: inline-block;
-      width: 22px;
-      height: 22px;
-      border: 3px solid #cde4f8;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    footer {
-      margin-top: auto;
-      padding: 35px 0 4px;
-      text-align: center;
-      color: #597d9e;
-      font-family: 'Nunito', 'Mitr', sans-serif;
-      font-size: 12px;
-      overflow-wrap: anywhere;
-    }
-
-    dialog {
-      position: fixed;
-      inset: 0;
-      margin: auto;
-      padding: 0;
-      color: var(--dark);
-      border: 3px solid #fff;
-      border-radius: 26px;
-      background: #f5fbff;
-      box-shadow: 0 20px 90px #335c8050;
-      width: min(calc(100% - 24px), 480px);
-      max-height: calc(100dvh - 30px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-
-    dialog[open] {
-      animation: fadeIn .2s ease both;
-    }
-
-    dialog::backdrop {
-      background: #34587965;
-    }
-
-    .dialog-body {
-      padding: clamp(17px, 4vw, 29px);
-    }
-
-    .dialog-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .dialog-header h2 {
-      font-weight: 500;
-      font-size: 21px;
-    }
-
-    .icon-btn {
-      display: inline-grid;
-      place-items: center;
-      width: 39px;
-      height: 39px;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      background: #fff;
-      flex-shrink: 0;
-    }
-
-    .icon-btn:hover {
-      background: var(--soft);
-    }
-
-    #adminDialog {
-      width: min(calc(100% - 18px), 1050px);
-      max-height: calc(100dvh - 20px);
-    }
-
-    #editorDialog {
-      width: min(calc(100% - 18px), 650px);
-    }
-
-    #imageDialog {
-      width: min(calc(100% - 18px), 900px);
-    }
-
-    #imageDialog img {
-      width: 100%;
-      max-height: 76dvh;
-      object-fit: contain;
-      border-radius: 17px;
-    }
-
-    .admin-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin: 16px 0 24px;
-    }
-
-    .admin-nav button.active {
-      background: var(--primary);
-      color: white;
-      border-color: transparent;
-    }
-
-    .admin-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 15px;
-    }
-
-    .admin-toolbar h3 {
-      font-size: 19px;
-      font-weight: 500;
-    }
-
-    .admin-row {
-      display: grid;
-      grid-template-columns: 65px minmax(0,1fr) auto;
-      gap: 13px;
-      align-items: center;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-
-    .admin-row h4 {
-      font-weight: 400;
-      overflow-wrap: anywhere;
-    }
-
-    .admin-row p {
-      font-size: 12px;
-      color: #7190aa;
-      overflow-wrap: anywhere;
-    }
-
-    .row-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      justify-content: flex-end;
-    }
-
-    .status {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 400;
-      border-radius: 999px;
-      background: #edf3f8;
-      color: #607b92;
-      padding: 4px 10px;
-      margin-top: 5px;
-    }
-
-    .status.published {
-      background: #e7f6ed;
-      color: #347951;
-    }
-
-    .status.pending {
-      background: #fff3dc;
-      color: #976b22;
-    }
-
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0,1fr));
-      gap: 10px 18px;
-    }
-
-    .setting-image {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin: 12px 0;
-    }
-
-    .toast {
-      position: fixed;
-      z-index: 1000;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: max-content;
-      max-width: calc(100% - 26px);
-      padding: 14px 22px;
-      border: 2px solid #fff;
-      border-radius: 18px;
-      color: #fff;
-      background: #426e95;
-      box-shadow: 0 8px 24px #31516b30;
-      text-align: center;
-    }
-
-    .toast.error {
-      background: #ab526c;
-    }
-
-    .form-message {
-      font-size: 13px;
-      padding: 10px 13px;
-      border-radius: 13px;
-      background: #e5f2fc;
-      overflow-wrap: anywhere;
-    }
-
-    .form-message.error {
-      background: #fff0f3;
-      color: #ac4762;
-    }
-
-    .consent {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    input[type=checkbox] {
-      accent-color: var(--primary);
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-
-    .honeypot {
-      position: absolute;
-      left: -10000px;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-
-    .preline {
-      white-space: pre-wrap;
-    }
-
-    @media (max-width: 600px) {
-      .shell {
-        padding: 12px 13px 22px;
-      }
-
-      .nav {
-        grid-template-columns: repeat(2, minmax(0,1fr));
-        gap: 8px;
-        margin-bottom: 22px;
-      }
-
-      .nav button {
-        padding: 10px 7px;
-        font-size: 12px;
-      }
-
-      .rail {
-        grid-auto-columns: 72%;
-        gap: 13px;
-      }
-
-      .card-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        gap: 11px;
-      }
-
-      .card {
-        padding: 9px;
-        border-radius: 17px;
-      }
-
-      .card h3 {
-        font-size: 14px;
-      }
-
-      .card p {
-        font-size: 12px;
-      }
-
-      .admin-row {
-        grid-template-columns: 50px minmax(0,1fr);
-      }
-
-      .row-actions {
-        grid-column: 1 / -1;
-      }
-
-      .settings-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-card {
-        border-radius: 22px;
-      }
-
-      .home {
-        gap: 18px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8f5ff">
+<title>MOYED SHOP</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Nunito:wght@700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+:root {
+  --primary: #568dbd;
+  --dark: #345b80;
+  --soft: #e8f5ff;
+  --border: #cbe3f6;
+  --wall: url('https://i.postimg.cc/N018jyMS/6F7E121D-B81B-42E3-9273-7FC0AAB3D4C9.png');
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--dark);
+  background: #e8f5ff;
+  font-family: Mitr, sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--wall);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg.lucide {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100dvh;
+  margin: auto;
+  padding: 18px clamp(14px, 4vw, 45px);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  min-height: 43px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+  color: var(--dark);
+  font-weight: 400;
+  transition: transform .18s, box-shadow .18s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px #568dbd20;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+
+.btn.danger {
+  background: #fff0f3;
+  color: #b94d68;
+  border-color: #f5d3df;
+}
+
+.btn.small {
+  font-size: 12px;
+  padding: 8px 13px;
+  min-height: 36px;
+}
+
+/* LOGO: แสดงรูปเต็ม ไม่ตัดขอบ */
+
+.logo {
+  width: clamp(140px, 25vw, 230px);
+  height: auto;
+  margin: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+}
+
+.logo svg {
+  width: 65px;
+  height: 65px;
+  margin: auto;
+  color: var(--primary);
+}
+
+.site-header .logo {
+  width: clamp(100px, 17vw, 155px);
+}
+
+.home {
+  flex: 1;
+  min-height: calc(100dvh - 130px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 23px;
+  padding: 20px 0 35px;
+}
+
+.brand {
+  font-family: Nunito, sans-serif;
+  font-weight: 800;
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: 2px;
+  color: var(--primary);
+}
+
+.headline {
+  font-size: clamp(23px, 4.5vw, 40px);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.banner {
+  width: min(100%, 850px);
+  background: #ffffffeb;
+  border: 3px solid white;
+  border-radius: 26px;
+  padding: clamp(20px, 5vw, 40px);
+  box-shadow: 0 8px 30px #345b8014;
+}
+
+.banner.photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: auto;
+}
+
+.banner h2 {
+  font-size: clamp(21px, 4vw, 32px);
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.banner p {
+  white-space: pre-wrap;
+}
+
+.enter {
+  width: min(85%, 350px);
+  font-size: 20px;
+  padding: 15px 25px;
+}
+
+.site-header {
+  text-align: center;
+  padding: 10px 0 22px;
+}
+
+.site-header h2 {
+  font-size: 26px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 26px;
+}
+
+.nav button {
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: #fffffff0;
+  padding: 12px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.nav button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.page {
+  animation: appear .25s ease;
+  min-height: 250px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-size: clamp(23px, 4vw, 30px);
+  font-weight: 500;
+  text-align: center;
+  margin: 12px 0 24px;
+}
+
+.category {
+  margin-bottom: 30px;
+}
+
+.category-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 10px 23px;
+  margin-bottom: 15px;
+  font-weight: 400;
+}
+
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(190px, 29vw, 290px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding: 4px 2px 15px;
+}
+
+.rail > * {
+  scroll-snap-align: start;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fffffff2;
+  border: 1px solid white;
+  border-radius: 21px;
+  padding: 12px;
+  box-shadow: 0 7px 25px #345b8012;
+  min-width: 0;
+}
+
+.card h3 {
+  font-size: 17px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.card p {
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card .btn {
+  margin-top: auto;
+}
+
+.price {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #e8f5ff;
+  border: 5px solid #d1e9fb;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.media .placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #90b5d5;
+}
+
+.media .placeholder svg {
+  width: 35px;
+  height: 35px;
+}
+
+.media img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+}
+
+.media img:not([src]) {
+  opacity: 0;
+}
+
+.panel {
+  background: #fffffff0;
+  border: 1px solid white;
+  border-radius: 24px;
+  padding: clamp(16px, 4vw, 28px);
+  box-shadow: 0 7px 25px #345b8012;
+}
+
+.review-form {
+  max-width: 750px;
+  margin: 0 auto 30px;
+  display: grid;
+  gap: 14px;
+}
+
+input:not([type=checkbox]),
+textarea, select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #f8fcff;
+  color: var(--dark);
+  padding: 11px 14px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid #a7d0ef;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.star {
+  color: #c9d7e3;
+  padding: 5px;
+  background: transparent;
+  border: none;
+}
+
+.star svg {
+  width: 36px;
+  height: 36px;
+}
+
+.star.selected, .gold {
+  color: #e7ae31;
+}
+
+.star.selected svg, .gold svg {
+  fill: #ffdb65;
+}
+
+.rating {
+  display: flex;
+  gap: 3px;
+  color: #cbd7e3;
+}
+
+.rating svg {
+  width: 18px;
+  height: 18px;
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed #b5d7f0;
+  border-radius: 15px;
+  padding: 16px;
+  background: #f3faff;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.file {
+  position: absolute;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  padding: 0 !important;
+  opacity: 0;
+}
+
+.preview {
+  max-width: 180px;
+  max-height: 160px;
+  object-fit: contain;
+  margin: 8px auto;
+  border-radius: 12px;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+}
+
+input[type=checkbox] {
+  accent-color: var(--primary);
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.contacts {
+  max-width: 850px;
+  margin: auto;
+  display: grid;
+  gap: 18px;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: clamp(85px, 25vw, 170px) 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: #dceffcf5;
+  border: 3px solid white;
+  border-radius: 25px;
+}
+
+.contact h3 {
+  font-size: 20px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.contact p {
+  margin: 8px 0 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 30px 15px;
+  text-align: center;
+  border: 1px dashed #b5d7ee;
+  background: #ffffffdb;
+  border-radius: 18px;
+}
+
+.empty svg {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 10px;
+}
+
+.notice, .message {
+  background: #ffffffed;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.message.error {
+  background: #fff0f3;
+  color: #ac4762;
+}
+
+footer {
+  margin-top: auto;
+  padding: 30px 0 8px;
+  text-align: center;
+  font-size: 12px;
+}
+
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(calc(100% - 24px), 480px);
+  max-height: calc(100dvh - 24px);
+  border: 3px solid white;
+  border-radius: 25px;
+  background: #f5fbff;
+  color: var(--dark);
+  box-shadow: 0 20px 80px #345b8040;
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background: #345b8070;
+}
+
+dialog[open] {
+  animation: appear .2s ease;
+}
+
+.dialog-body {
+  padding: clamp(17px, 4vw, 27px);
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dialog-header h2 {
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: white;
+  flex-shrink: 0;
+}
+
+#adminDialog {
+  width: min(calc(100% - 18px), 1050px);
+}
+
+#editorDialog {
+  width: min(calc(100% - 18px), 650px);
+}
+
+#imageDialog {
+  width: min(calc(100% - 18px), 850px);
+}
+
+#fullImage {
+  max-height: 76dvh;
+  width: 100%;
+  object-fit: contain;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0;
+}
+
+.admin-nav .active {
+  background: var(--primary);
+  color: white;
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.admin-row h4 {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.admin-row p {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.status {
+  display: inline-block;
+  font-size: 11px;
+  border-radius: 999px;
+  background: #edf3f8;
+  padding: 4px 9px;
+  margin-top: 5px;
+}
+
+.status.published {
+  background: #e4f6ed;
+  color: #367e56;
+}
+
+.status.pending {
+  background: #fff3d9;
+  color: #99701c;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+.setting-image {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 13px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  border: 2px solid white;
+  border-radius: 17px;
+  padding: 13px 20px;
+  background: #426e95;
+  color: white;
+  text-align: center;
+}
+
+.toast.error {
+  background: #ac526c;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media(max-width: 600px) {
+  .shell {
+    padding: 12px;
+  }
+
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nav button {
+    font-size: 12px;
+  }
+
+  .rail {
+    grid-auto-columns: 72%;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    padding: 9px;
+  }
+
+  .card h3 {
+    font-size: 14px;
+  }
+
+  .admin-row {
+    grid-template-columns: 50px minmax(0, 1fr);
+  }
+
+  .admin-row .actions {
+    grid-column: 1 / -1;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    padding: 13px;
+    gap: 12px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <div class="shell">
 
-  <!-- ==================== TOP BAR ==================== -->
-
   <header class="topbar">
     <button class="btn small"
             id="backButton"
-            data-page="home"
-            hidden>
+            data-page="home" hidden>
       <i data-lucide="arrow-left"></i>
       ย้อนกลับ
     </button>
@@ -1017,52 +839,40 @@
     </button>
   </header>
 
-  <div class="notice" id="loadNotice" hidden></div>
+  <div class="notice" id="notice" hidden></div>
 
-  <!-- ==================== HOME ==================== -->
+  <!-- HOME -->
 
   <section class="home" id="homePage">
+    <div class="logo" id="homeLogo"></div>
 
-    <div class="logo" id="homeLogo">
-      <i data-lucide="paw-print"></i>
+    <div class="brand" id="homeBrand">
+      MOYED SHOP
     </div>
 
-    <div>
-      <div class="brand" id="homeBrand">MOYED SHOP</div>
-      <h1 class="headline mt-3" id="headline">
-        เว็บแสดงบริการ ตัวอย่างงาน รีวิวและเครดิต
-      </h1>
-    </div>
+    <h1 class="headline" id="headline">
+      เว็บแสดงบริการ ตัวอย่างงาน รีวิวและเครดิต
+    </h1>
 
-    <div id="homeBanner" class="w-full flex justify-center">
-      <div class="welcome-banner">
-        <i data-lucide="heart-handshake"></i>
-        <h2>ยินดีต้อนรับสู่ร้านหมามอยด์</h2>
-        <p>บริการด้วยใจ ใส่ใจทุกรายละเอียด</p>
-      </div>
-    </div>
+    <div id="homeBanner" class="w-full flex justify-center"></div>
 
-    <button class="btn primary enter-btn"
+    <button class="btn primary enter"
             data-page="services">
       <span id="enterText">เข้าสู่เว็บไซต์</span>
       <i data-lucide="arrow-right"></i>
     </button>
   </section>
 
-  <!-- ==================== MAIN WEBSITE ==================== -->
+  <!-- MAIN WEBSITE -->
 
   <main id="mainPage" hidden>
 
     <header class="site-header">
-      <div class="logo" id="mainLogo">
-        <i data-lucide="paw-print"></i>
-      </div>
-
+      <div class="logo" id="mainLogo"></div>
       <h2 id="shopName">ร้านหมามอยด์</h2>
-      <div class="brand" id="mainBrand">MOYED SHOP</div>
     </header>
 
-    <nav class="nav" aria-label="เมนูหลัก">
+    <nav class="nav">
       <button data-page="services">
         <i data-lucide="layout-grid"></i>
         <span id="navServices">บริการทั้งหมด</span>
@@ -1084,79 +894,57 @@
       </button>
     </nav>
 
-    <!-- SERVICES -->
-
     <section class="page" id="servicesPage" hidden>
-      <h2 class="section-title" id="servicesTitle">
-        บริการทั้งหมด
-      </h2>
+      <h2 class="section-title" id="servicesTitle"></h2>
       <div id="servicesList"></div>
     </section>
 
-    <!-- CREDITS -->
-
     <section class="page" id="creditsPage" hidden>
-      <h2 class="section-title" id="creditsTitle">
-        ตัวอย่างงานและเครดิต
-      </h2>
-      <div class="card-grid" id="creditsList"></div>
+      <h2 class="section-title" id="creditsTitle"></h2>
+      <div class="cards" id="creditsList"></div>
     </section>
 
-    <!-- REVIEWS -->
-
     <section class="page" id="reviewsPage" hidden>
-
-      <h2 class="section-title" id="reviewsTitle">
-        รีวิวจากลูกค้า
-      </h2>
+      <h2 class="section-title" id="reviewsTitle"></h2>
 
       <form class="panel review-form" id="reviewForm">
 
-        <h3 id="reviewPrompt">
-          รบกวนเขียนรีวิวให้เค้าหน่อยค้าบ
-        </h3>
+        <h3 class="text-center text-lg" id="reviewPrompt"></h3>
 
-        <input type="text"
-               name="name"
+        <input name="name"
                maxlength="80"
-               placeholder="ชื่อเล่น (ไม่บังคับ)"
-               aria-label="ชื่อเล่น">
+               placeholder="ชื่อเล่น (ไม่บังคับ)">
 
         <textarea name="message"
-                  required
                   maxlength="1500"
-                  placeholder="เขียนรีวิวของคุณ"
-                  aria-label="ข้อความรีวิว"></textarea>
+                  placeholder="เขียนรีวิว"
+                  required></textarea>
 
-        <div class="text-center">
-          <div class="stars" id="ratingStars"></div>
-          <p class="text-sm mt-2" id="ratingText">
-            กรุณาเลือกคะแนน
-          </p>
-        </div>
+        <div class="stars" id="stars"></div>
+        <p class="text-center text-sm" id="ratingText">
+          กรุณาเลือกคะแนน
+        </p>
 
-        <label class="file-label" for="reviewImage">
+        <label class="upload" for="reviewImage">
           <i data-lucide="image-up"></i>
-          <span id="reviewFileText">อัปโหลดรูปภาพ</span>
+          <span id="reviewFileName">อัปโหลดรูปภาพ</span>
         </label>
 
         <input type="file"
+               class="file"
                id="reviewImage"
-               class="file-input"
                accept="image/*">
 
         <img id="reviewPreview"
-             class="file-preview"
+             class="preview"
              alt="ตัวอย่างรูปรีวิว"
              hidden>
 
         <label class="consent">
-          <input type="checkbox"
-                 id="reviewConsent">
+          <input type="checkbox" id="consent">
           <span>
-            หากแนบรูปภาพ ข้าพเจ้ายินยอมให้ร้านแสดงรูปนี้
-            บนเว็บไซต์ และตรวจสอบแล้วว่าไม่มีข้อมูลส่วนตัว
-            หรือข้อมูลสำคัญของผู้อื่น
+            หากแนบรูป ข้าพเจ้ายินยอมให้แสดงรูปบนเว็บไซต์
+            และตรวจสอบแล้วว่าไม่มีข้อมูลส่วนตัวของผู้อื่น
           </span>
         </label>
 
@@ -1166,238 +954,169 @@
                  autocomplete="off">
         </div>
 
-        <div id="reviewMessage"
-             class="form-message"
-             role="status"
-             hidden></div>
+        <div class="message" id="reviewMessage" hidden></div>
 
-        <button type="submit" class="btn primary">
+        <button class="btn primary" type="submit">
           <i data-lucide="send"></i>
           ส่งรีวิว
         </button>
-
       </form>
 
       <h2 class="section-title">รีวิวทั้งหมด</h2>
-
-      <div class="text-center mb-5"
-           id="reviewSummary"></div>
-
-      <div class="card-grid" id="reviewsList"></div>
-
+      <div id="reviewSummary" class="text-center mb-5"></div>
+      <div id="reviewsList" class="cards"></div>
     </section>
 
-    <!-- CONTACT -->
-
     <section class="page" id="contactsPage" hidden>
-      <h2 class="section-title" id="contactTitle">
-        ช่องทางติดต่อ
-      </h2>
-      <div class="contact-list" id="contactsList"></div>
+      <h2 class="section-title" id="contactTitle"></h2>
+      <div id="contactsList" class="contacts"></div>
     </section>
 
   </main>
 
-  <footer id="footerText">
-    MOYED SHOP • Thank you for supporting us
-  </footer>
-
+  <footer id="footerText">MOYED SHOP</footer>
 </div>
 
-<!-- ==================== LOGIN DIALOG ==================== -->
+<!-- LOGIN -->
 
 <dialog id="loginDialog">
-
   <div class="dialog-body">
-
     <div class="dialog-header">
-      <h2>เข้าสู่ระบบแอดมิน</h2>
-
-      <button class="icon-btn"
-              type="button"
+      <h2>เข้าสู่ระบบหลังบ้าน</h2>
+      <button class="close"
               data-close="loginDialog"
               aria-label="ปิด">
         <i data-lucide="x"></i>
       </button>
     </div>
 
-    <div class="flex justify-center mb-5">
-      <div class="logo">
-        <i data-lucide="lock-keyhole"></i>
-      </div>
-    </div>
-
     <form id="loginForm">
-
       <div class="field">
-        <label for="adminPassword">รหัสผ่าน</label>
+        <label>รหัสผ่านแอดมิน</label>
         <input type="password"
-               id="adminPassword"
+               id="password"
                required
                maxlength="128"
                autocomplete="current-password"
-               placeholder="กรอกรหัสผ่านแอดมิน">
+               placeholder="กรอกรหัสผ่าน">
       </div>
 
-      <div id="loginMessage"
-           class="form-message error mb-3"
-           role="alert"
-           hidden></div>
+      <div class="message error" id="loginMessage" hidden></div>
 
-      <button class="btn primary w-full" type="submit">
+      <button type="submit" class="btn primary w-full">
         <i data-lucide="log-in"></i>
         เข้าสู่ระบบ
       </button>
-
     </form>
-
   </div>
-
 </dialog>
 
-<!-- ==================== ADMIN DIALOG ==================== -->
+<!-- ADMIN -->
 
 <dialog id="adminDialog">
-
   <div class="dialog-body">
 
     <div class="dialog-header">
       <div>
-        <h2>ระบบจัดการร้าน</h2>
-        <p class="text-xs mt-1">MOYED SHOP ADMIN</p>
+        <h2>จัดการร้านหมามอยด์</h2>
+        <p class="text-xs">MOYED ADMIN V2</p>
       </div>
 
-      <button class="icon-btn"
+      <button class="close"
               data-close="adminDialog"
-              aria-label="ปิดระบบจัดการ">
+              aria-label="ปิด">
         <i data-lucide="x"></i>
       </button>
     </div>
 
-    <div class="flex gap-2 flex-wrap">
-
-      <button class="btn small" id="adminRefresh">
+    <div class="flex flex-wrap gap-2">
+      <button class="btn small" id="refreshAdmin">
         <i data-lucide="refresh-cw"></i>
         รีเฟรชข้อมูล
       </button>
 
-      <button class="btn small danger" id="logoutButton">
+      <button class="btn small danger" id="logout">
         <i data-lucide="log-out"></i>
         ออกจากระบบ
       </button>
-
     </div>
 
     <div class="admin-nav" id="adminNav"></div>
-
     <div id="adminContent"></div>
 
   </div>
-
 </dialog>
 
-<!-- ==================== ITEM EDITOR ==================== -->
+<!-- EDITOR -->
 
 <dialog id="editorDialog">
-
   <div class="dialog-body">
 
     <div class="dialog-header">
+      <h2 id="editorTitle">จัดการรายการ</h2>
 
-      <h2 id="editorTitle">จัดการข้อมูล</h2>
-
-      <button class="icon-btn"
+      <button class="close"
               data-close="editorDialog"
               aria-label="ปิด">
         <i data-lucide="x"></i>
       </button>
-
     </div>
 
     <form id="editorForm">
-
       <div id="editorFields"></div>
-
-      <div id="editorMessage"
-           class="form-message error mb-3"
-           role="alert"
-           hidden></div>
+      <div class="message error" id="editorMessage" hidden></div>
 
       <button class="btn primary w-full" type="submit">
         <i data-lucide="save"></i>
         บันทึกข้อมูล
       </button>
-
     </form>
 
   </div>
-
 </dialog>
 
-<!-- ==================== IMAGE VIEWER ==================== -->
+<!-- IMAGE VIEWER -->
 
 <dialog id="imageDialog">
-
   <div class="dialog-body">
-
     <div class="dialog-header">
-      <h2>รูปภาพ</h2>
+      <h2>ดูรูปภาพ</h2>
 
-      <button class="icon-btn"
+      <button class="close"
               data-close="imageDialog"
-              aria-label="ปิดรูปภาพ">
+              aria-label="ปิด">
         <i data-lucide="x"></i>
       </button>
     </div>
 
-    <div class="loading" id="imageLoading" hidden>
-      <span class="spinner"></span>
-      กำลังโหลดรูปภาพ
-    </div>
-
+    <div id="imageMessage" class="message" hidden></div>
     <img id="fullImage" alt="รูปภาพขนาดใหญ่">
-
-    <div id="imageError"
-         class="form-message error"
-         hidden></div>
-
   </div>
-
 </dialog>
 
-<!-- ==================== CONFIRM DIALOG ==================== -->
+<!-- CONFIRM -->
 
 <dialog id="confirmDialog">
-
   <div class="dialog-body text-center">
-
-    <div class="flex justify-center mb-4">
-      <i data-lucide="alert-circle"></i>
-    </div>
-
-    <h2 class="text-xl font-medium mb-3">
-      ยืนยันการดำเนินการ
+    <h2 class="text-xl font-medium mb-4">
+      ยืนยันการลบรายการ
     </h2>
 
-    <p id="confirmText" class="mb-6"></p>
+    <p class="mb-5">ต้องการลบรายการนี้หรือไม่?</p>
 
-    <div class="flex gap-3 justify-center">
-      <button class="btn"
-              data-close="confirmDialog">
+    <div class="message error" id="confirmMessage" hidden></div>
+
+    <div class="flex justify-center gap-3">
+      <button class="btn" data-close="confirmDialog">
         ยกเลิก
       </button>
 
-      <button class="btn danger" id="confirmButton">
-        ยืนยัน
+      <button class="btn danger" id="confirmDelete">
+        <i data-lucide="trash-2"></i>
+        ยืนยันการลบ
       </button>
     </div>
-
-    <div id="confirmMessage"
-         class="form-message error mt-3"
-         hidden></div>
-
   </div>
-
 </dialog>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -1405,16 +1124,17 @@
 <script>
 'use strict';
 
-/* ===================================================
-   API CONFIGURATION
-   แก้เฉพาะ URL ด้านล่าง
-   =================================================== */
+/* ===========================================
+   ตั้งค่า API ตรงนี้เพียงจุดเดียว
+   =========================================== */
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbwLJK2wNyKAGRe_ocRvqPQWZ0cIsjZwyrw2svF6SLBQkcFIzygu7snal38HjY5_bEQZ4A/exec';
 
-/* ==================== DEFAULT DATA ==================== */
+const VERSION = 'MOYED-V2';
 
-const DEFAULT_SETTINGS = {
+/* ---------- DEFAULT SETTINGS ---------- */
+
+const DEFAULTS = {
   shopName: 'ร้านหมามอยด์',
   brandName: 'MOYED SHOP',
   headline: 'เว็บแสดงบริการ ตัวอย่างงาน รีวิวและเครดิต',
@@ -1426,7 +1146,7 @@ const DEFAULT_SETTINGS = {
   reviewsTitle: 'รีวิวจากลูกค้า',
   reviewPrompt: 'รบกวนเขียนรีวิวให้เค้าหน่อยค้าบ',
   contactTitle: 'ช่องทางติดต่อ',
-  footer: 'MOYED SHOP • Thank you for supporting us',
+  footer: 'MOYED SHOP',
   primaryColor: '#568DBD',
   background: 'https://i.postimg.cc/N018jyMS/6F7E121D-B81B-42E3-9273-7FC0AAB3D4C9.png',
   logo: 'https://i.postimg.cc/RFZ3xqng/IMG-8318.jpg',
@@ -1434,7 +1154,7 @@ const DEFAULT_SETTINGS = {
   autoPublish: 'no'
 };
 
-const ADMIN_TABS = [
+const TABS = [
   ['services', 'สินค้าและบริการ', 'package'],
   ['categories', 'หมวดหมู่', 'layers'],
   ['credits', 'เครดิตและผลงาน', 'images'],
@@ -1444,8 +1164,8 @@ const ADMIN_TABS = [
   ['security', 'รหัสผ่าน', 'shield']
 ];
 
-let publicData = {
-  settings: { ...DEFAULT_SETTINGS },
+let data = {
+  settings: {...DEFAULTS},
   categories: [],
   services: [],
   credits: [],
@@ -1454,57 +1174,38 @@ let publicData = {
 };
 
 let adminData = null;
-let adminToken = '';
-let currentPage = 'home';
-let adminTab = 'services';
-let editorTable = '';
-let editorId = '';
-let selectedRating = 0;
-let confirmAction = null;
+let token = '';
+let tab = 'services';
+let editing = null;
+let deleting = null;
+let rating = 0;
 let toastTimer;
-let wallVersion = 0;
-let imageViewVersion = 0;
-let publicRequest = 0;
-let dataReady = false;
-
-/* ==================== HELPERS ==================== */
+let publicVersion = 0;
+let backgroundVersion = 0;
+let viewerVersion = 0;
 
 const $ = id => document.getElementById(id);
 
-function escapeHTML(value) {
+function esc(value) {
   return String(value ?? '').replace(
     /[&<>"']/g,
-    char => ({
+    c => ({
       '&': '&amp;',
       '<': '&lt;',
       '>': '&gt;',
       '"': '&quot;',
       "'": '&#39;'
-    })[char]
+    })[c]
   );
 }
-
-const esc = escapeHTML;
 
 function icon(name) {
   return `<i data-lucide="${esc(name)}"></i>`;
 }
 
-function refreshIcons() {
+function icons() {
   if (window.lucide) {
     window.lucide.createIcons();
-  }
-}
-
-function safeURL(value) {
-  try {
-    const url = new URL(String(value));
-
-    return url.protocol === 'https:'
-      ? url.href
-      : '';
-  } catch {
-    return '';
   }
 }
 
@@ -1512,23 +1213,25 @@ function setText(id, value) {
   $(id).textContent = value ?? '';
 }
 
-function showDialog(id) {
-  const dialog = $(id);
-
-  if (!dialog.open) {
-    dialog.showModal();
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
   }
+}
 
-  refreshIcons();
+function openDialog(id) {
+  if (!$(id).open) $(id).showModal();
+  icons();
 }
 
 function closeDialog(id) {
-  if ($(id).open) {
-    $(id).close();
-  }
+  if ($(id).open) $(id).close();
 }
 
-function message(id, text = '', error = false) {
+function msg(id, text = '', error = false) {
   const el = $(id);
 
   if (!el) return;
@@ -1538,82 +1241,71 @@ function message(id, text = '', error = false) {
   el.classList.toggle('error', error);
 }
 
-function notify(text, error = false) {
-  const toast = $('toast');
-
-  toast.textContent = text;
-  toast.classList.toggle('error', error);
-  toast.hidden = false;
+function toast(text, error = false) {
+  const el = $('toast');
+  el.textContent = text;
+  el.hidden = false;
+  el.classList.toggle('error', error);
 
   clearTimeout(toastTimer);
 
   toastTimer = setTimeout(() => {
-    toast.hidden = true;
-  }, 4200);
+    el.hidden = true;
+  }, 4000);
 }
 
-async function busy(button, callback, label = 'กำลังดำเนินการ...') {
+async function busy(button, callback) {
+  if (button.disabled) return;
+
   const original = button.innerHTML;
 
   button.disabled = true;
-  button.textContent = label;
+  button.textContent = 'กำลังดำเนินการ...';
 
   try {
-    return await callback();
+    await callback();
   } finally {
     button.disabled = false;
     button.innerHTML = original;
-    refreshIcons();
+    icons();
   }
 }
 
-function emptyState(text = 'ยังไม่มีข้อมูล') {
+function empty(text) {
   return `
-    <div class="empty col-span-full">
+    <div class="empty">
       ${icon('inbox')}
       <p>${esc(text)}</p>
     </div>
   `;
 }
 
-/* ==================== FETCH API ==================== */
+/* ---------- API CONNECTION ---------- */
 
 async function api(action, payload = {}, auth = false) {
-  if (
-    !/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/
-      .test(API_URL)
-  ) {
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/
+      .test(API_URL.trim())) {
     throw new Error(
-      'กรุณาตั้งค่า API_URL เป็นลิงก์ Web App ที่ลงท้ายด้วย /exec'
+      'กรุณาใส่ API_URL ที่ลงท้ายด้วย /exec'
     );
   }
 
   const controller = new AbortController();
 
   const timer = setTimeout(
-    () => controller.abort(),
-    45000
+    () => controller.abort(), 45000
   );
 
   try {
-    const body = {
-      ...payload,
-      action
-    };
+    const body = {...payload, action};
 
-    if (auth) {
-      body.token = adminToken;
-    }
+    if (auth) body.token = token;
 
-    const response = await fetch(API_URL, {
+    const response = await fetch(API_URL.trim(), {
       method: 'POST',
-
-      // Simple request: ไม่ใช้ application/json
-      // เพื่อลดปัญหา CORS preflight กับ GAS
       headers: {
         'Content-Type': 'text/plain;charset=UTF-8'
       },
-
       body: JSON.stringify(body),
       redirect: 'follow',
       credentials: 'omit',
@@ -1621,26 +1313,28 @@ async function api(action, payload = {}, auth = false) {
     });
 
     if (!response.ok) {
-      throw new Error(
-        'เชื่อมต่อ API ไม่สำเร็จ (' + response.status + ')'
-      );
+      throw new Error('API HTTP ' + response.status);
     }
 
-    const raw = await response.text();
     let result;
 
     try {
-      result = JSON.parse(raw);
+      result = JSON.parse(await response.text());
     } catch {
       throw new Error(
-        'API ไม่ได้ส่ง JSON กรุณาตรวจสอบ Deployment และสิทธิ์ Anyone'
+        'API ไม่ส่ง JSON กรุณาตรวจสอบสิทธิ์ Anyone'
+      );
+    }
+
+    // ตรวจสอบเวอร์ชันก่อนใช้งาน
+    if (result.version !== VERSION) {
+      throw new Error(
+        'Backend ไม่ตรงเวอร์ชัน กรุณา Deploy Code.gs ใหม่เป็น MOYED-V2'
       );
     }
 
     if (!result.ok) {
-      throw new Error(
-        result.message || 'เกิดข้อผิดพลาดจากเซิร์ฟเวอร์'
-      );
+      throw new Error(result.message || 'API Error');
     }
 
     return result.data;
@@ -1648,13 +1342,13 @@ async function api(action, payload = {}, auth = false) {
   } catch (error) {
     if (error.name === 'AbortError') {
       throw new Error(
-        'การเชื่อมต่อหมดเวลา หากกำลังบันทึก กรุณาตรวจสอบข้อมูลก่อนส่งซ้ำ'
+        'เชื่อมต่อหมดเวลา กรุณาตรวจสอบข้อมูลก่อนบันทึกซ้ำ'
       );
     }
 
     if (error instanceof TypeError) {
       throw new Error(
-        'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตและ Deployment'
+        'เชื่อมต่อ API ไม่ได้ ตรวจสอบ URL และสิทธิ์ Web App'
       );
     }
 
@@ -1665,95 +1359,78 @@ async function api(action, payload = {}, auth = false) {
   }
 }
 
-/* ==================== IMAGE LOADING ==================== */
+/* ---------- IMAGE LOADING ---------- */
 
 const imageCache = new Map();
-const imageQueue = [];
-let activeImageRequests = 0;
+const queue = [];
+let active = 0;
 
-function runImageQueue() {
-  while (
-    activeImageRequests < 3 &&
-    imageQueue.length
-  ) {
-    const job = imageQueue.shift();
+function processQueue() {
+  while (active < 3 && queue.length) {
+    const job = queue.shift();
+    active++;
 
-    activeImageRequests++;
+    api('getImage', {
+      id: job.ref,
+      token: job.token
+    }).then(result => {
+      if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/
+          .test(result.src)) {
+        throw new Error('ข้อมูลรูปภาพไม่ถูกต้อง');
+      }
 
-    api(
-      'getImage',
-      { id: job.id, token: job.token }
-    )
-      .then(data => {
-        if (
-          typeof data.src !== 'string' ||
-          !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/
-            .test(data.src)
-        ) {
-          throw new Error('ข้อมูลรูปภาพไม่ถูกต้อง');
-        }
-
-        job.resolve(data.src);
-      })
-      .catch(job.reject)
-      .finally(() => {
-        activeImageRequests--;
-        runImageQueue();
-      });
+      job.resolve(result.src);
+    }).catch(job.reject).finally(() => {
+      active--;
+      processQueue();
+    });
   }
 }
 
-function imageSource(ref) {
-  if (!ref) {
-    return Promise.reject(new Error('ไม่มีรูปภาพ'));
+function imageSource(ref, privateImage = false) {
+  const url = safeURL(ref);
+
+  if (url) return Promise.resolve(url);
+
+  if (!/^[A-Za-z0-9_-]{15,150}$/.test(ref || '')) {
+    return Promise.reject(new Error('ไม่พบรูปภาพ'));
   }
 
-  const external = safeURL(ref);
-
-  if (external) {
-    return Promise.resolve(external);
-  }
-
-  if (!/^[A-Za-z0-9_-]{15,150}$/.test(ref)) {
-    return Promise.reject(new Error('รูปภาพไม่ถูกต้อง'));
-  }
-
-  // แยกแคชรูปสาธารณะและรูปในระบบแอดมิน
-  const key = (adminToken || 'public') + ':' + ref;
+  const imageToken = privateImage ? token : '';
+  const key = (imageToken || 'public') + ':' + ref;
 
   if (imageCache.has(key)) {
     return imageCache.get(key);
   }
 
   const promise = new Promise((resolve, reject) => {
-    imageQueue.push({
-      id: ref,
-      token: adminToken,
+    queue.push({
+      ref,
+      token: imageToken,
       resolve,
       reject
     });
 
-    runImageQueue();
+    processQueue();
   });
 
   imageCache.set(key, promise);
 
-  promise.catch(() => {
-    imageCache.delete(key);
-  });
+  promise.catch(() => imageCache.delete(key));
 
   return promise;
 }
 
 async function loadImage(img) {
-  if (!img.isConnected || img.dataset.loaded) {
-    return;
-  }
+  if (!img.isConnected || img.dataset.loaded) return;
 
-  img.dataset.loaded = 'yes';
+  img.dataset.loaded = '1';
 
   try {
-    const src = await imageSource(img.dataset.ref);
+    const src = await imageSource(
+      img.dataset.ref,
+      Boolean(img.closest('#adminDialog, #editorDialog'))
+    );
 
     if (!img.isConnected) return;
 
@@ -1762,6 +1439,7 @@ async function loadImage(img) {
     };
 
     img.src = src;
+
   } catch {
     img.hidden = true;
   }
@@ -1775,28 +1453,21 @@ const observer = 'IntersectionObserver' in window
           loadImage(entry.target);
         }
       });
-    }, {
-      rootMargin: '180px'
-    })
+    }, {rootMargin: '150px'})
   : null;
 
-function mountImages(root = document) {
-  root
-    .querySelectorAll('img[data-ref]:not([data-loaded])')
-    .forEach(img => {
-      if (observer) {
-        observer.observe(img);
-      } else {
-        loadImage(img);
-      }
-    });
+function mountImages() {
+  document.querySelectorAll(
+    'img[data-ref]:not([data-loaded])'
+  ).forEach(img => {
+    if (observer) observer.observe(img);
+    else loadImage(img);
+  });
 }
 
-function media(ref, title = '', viewable = true) {
-  const content = `
-    <span class="placeholder">
-      ${icon('image')}
-    </span>
+function media(ref, title = '', clickable = true) {
+  const inner = `
+    <span class="placeholder">${icon('image')}</span>
     ${ref ? `
       <img data-ref="${esc(ref)}"
            alt="${esc(title)}"
@@ -1804,51 +1475,59 @@ function media(ref, title = '', viewable = true) {
     ` : ''}
   `;
 
-  if (ref && viewable) {
-    return `
-      <button type="button"
-              class="media"
-              data-view="${esc(ref)}"
-              aria-label="ดูรูป ${esc(title)}">
-        ${content}
-      </button>
-    `;
-  }
-
-  return `<div class="media">${content}</div>`;
+  return ref && clickable
+    ? `<button type="button"
+               class="media"
+               data-view="${esc(ref)}"
+               aria-label="ดูรูปภาพ">${inner}</button>`
+    : `<div class="media">${inner}</div>`;
 }
 
-/* ==================== IMAGE COMPRESSION ==================== */
+async function viewImage(ref, privateImage) {
+  const version = ++viewerVersion;
 
-async function compressImage(file, maxSide = 1400) {
-  if (!file || !file.size) return '';
+  $('fullImage').removeAttribute('src');
+  msg('imageMessage', 'กำลังโหลดรูปภาพ...');
+  openDialog('imageDialog');
+
+  try {
+    const src = await imageSource(ref, privateImage);
+
+    if (version !== viewerVersion) return;
+
+    $('fullImage').src = src;
+    $('fullImage').onerror = () =>
+      msg('imageMessage', 'ไม่สามารถแสดงรูปภาพได้', true);
+
+    msg('imageMessage');
+
+  } catch (error) {
+    if (version === viewerVersion) {
+      msg('imageMessage', error.message, true);
+    }
+  }
+}
+
+/* ---------- COMPRESS & UPLOAD ---------- */
+
+async function compress(file, maxSide = 1400) {
+  if (!file) return '';
 
   if (file.size > 25 * 1024 * 1024) {
-    throw new Error('กรุณาเลือกรูปขนาดไม่เกิน 25 MB');
+    throw new Error('กรุณาเลือกรูปไม่เกิน 25 MB');
   }
 
-  if (
-    file.type &&
-    !file.type.startsWith('image/')
-  ) {
-    throw new Error('กรุณาเลือกไฟล์รูปภาพ');
-  }
-
-  const objectURL = URL.createObjectURL(file);
+  const url = URL.createObjectURL(file);
 
   try {
     const img = new Image();
 
     await new Promise((resolve, reject) => {
       img.onload = resolve;
-
       img.onerror = () => reject(
-        new Error(
-          'เปิดรูปไม่ได้ กรุณาใช้ JPG, PNG หรือ WEBP'
-        )
+        new Error('กรุณาใช้รูป JPG, PNG หรือ WEBP')
       );
-
-      img.src = objectURL;
+      img.src = url;
     });
 
     const ratio = Math.min(
@@ -1859,162 +1538,132 @@ async function compressImage(file, maxSide = 1400) {
       )
     );
 
-    let width = Math.max(
-      1,
-      Math.round(img.naturalWidth * ratio)
-    );
-
-    let height = Math.max(
-      1,
-      Math.round(img.naturalHeight * ratio)
-    );
+    let w = Math.max(1, Math.round(img.naturalWidth * ratio));
+    let h = Math.max(1, Math.round(img.naturalHeight * ratio));
+    let quality = .86;
 
     const canvas = document.createElement('canvas');
 
-    let quality = .86;
-
-    for (let attempt = 0; attempt < 16; attempt++) {
-      canvas.width = width;
-      canvas.height = height;
+    for (let i = 0; i < 18; i++) {
+      canvas.width = w;
+      canvas.height = h;
 
       const ctx = canvas.getContext('2d');
 
-      if (!ctx) {
-        throw new Error('อุปกรณ์ไม่รองรับการประมวลผลรูปภาพ');
-      }
-
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, width, height);
-      ctx.drawImage(img, 0, 0, width, height);
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
 
       const result = canvas.toDataURL(
-        'image/jpeg',
-        quality
+        'image/jpeg', quality
       );
 
-      const base64 = result.split(',')[1] || '';
-      const approximateBytes = base64.length * .75;
-
-      if (
-        result.startsWith('data:image/jpeg;base64,') &&
-        approximateBytes <= 295000
-      ) {
+      if (result.startsWith('data:image/jpeg;base64,') &&
+          result.split(',')[1].length * .75 < 295000) {
         return result;
       }
 
       if (quality > .46) {
-        quality -= .10;
+        quality -= .1;
       } else {
-        width = Math.max(1, Math.floor(width * .8));
-        height = Math.max(1, Math.floor(height * .8));
-        quality = .80;
+        w = Math.max(1, Math.floor(w * .8));
+        h = Math.max(1, Math.floor(h * .8));
+        quality = .8;
       }
     }
 
-    throw new Error('ไม่สามารถย่อขนาดรูปภาพได้');
+    throw new Error('ไม่สามารถย่อรูปภาพได้');
 
   } finally {
-    URL.revokeObjectURL(objectURL);
+    URL.revokeObjectURL(url);
   }
 }
 
-function previewFile(input, target, label) {
-  const preview = $(target);
+function preview(input, previewId, labelId) {
+  const img = $(previewId);
   const file = input.files[0];
 
-  if (preview.dataset.objectUrl) {
-    URL.revokeObjectURL(preview.dataset.objectUrl);
-    delete preview.dataset.objectUrl;
+  if (img.dataset.url) {
+    URL.revokeObjectURL(img.dataset.url);
+    delete img.dataset.url;
   }
 
   if (!file) {
-    preview.hidden = true;
-    preview.removeAttribute('src');
-
-    if (label) {
-      setText(label, 'อัปโหลดรูปภาพ');
-    }
-
+    img.hidden = true;
+    img.removeAttribute('src');
+    setText(labelId, 'อัปโหลดรูปภาพ');
     return;
   }
 
   const url = URL.createObjectURL(file);
 
-  preview.dataset.objectUrl = url;
-  preview.src = url;
-  preview.hidden = false;
+  img.dataset.url = url;
+  img.src = url;
+  img.hidden = false;
 
-  if (label) {
-    setText(label, file.name);
-  }
+  setText(labelId, file.name);
 }
 
-/* ==================== PUBLIC WEBSITE ==================== */
+function cleanupPreviews(root) {
+  root.querySelectorAll('img[data-url]').forEach(img => {
+    URL.revokeObjectURL(img.dataset.url);
+    delete img.dataset.url;
+  });
+}
+
+/* ---------- PUBLIC WEBSITE ---------- */
 
 async function loadPublic() {
-  const requestNumber = ++publicRequest;
+  const version = ++publicVersion;
 
   try {
-    const data = await api('getPublic');
+    const result = await api('getPublic');
 
-    if (requestNumber !== publicRequest) return;
+    if (version !== publicVersion) return;
 
-    publicData = data;
-    dataReady = true;
-    $('loadNotice').hidden = true;
+    data = result;
+    imageCache.clear();
+
+    $('notice').hidden = true;
 
     renderPublic();
 
   } catch (error) {
-    if (requestNumber !== publicRequest) return;
+    if (version !== publicVersion) return;
 
-    $('loadNotice').hidden = false;
-
-    $('loadNotice').innerHTML = `
+    $('notice').hidden = false;
+    $('notice').innerHTML = `
       <p>${esc(error.message)}</p>
-      <button class="btn small mt-3" data-retry-public>
+      <button class="btn small mt-3" data-retry>
         ${icon('refresh-cw')} ลองเชื่อมต่อใหม่
       </button>
     `;
 
-    refreshIcons();
-
-    if (!dataReady) {
-      renderPublic();
-    }
+    icons();
   }
 }
 
-function renderLogo(container, ref) {
-  $(container).innerHTML = ref
-    ? `<img data-ref="${esc(ref)}"
-            alt="โลโก้ร้าน"
-            decoding="async">`
+function logoHTML(ref) {
+  return ref
+    ? `<img data-ref="${esc(ref)}" alt="โลโก้ร้าน">`
     : icon('paw-print');
 }
 
-async function applyBackground(ref) {
-  const version = ++wallVersion;
-
-  if (!ref) {
-    document.documentElement.style.setProperty(
-      '--wall', 'none'
-    );
-    return;
-  }
+async function background(ref) {
+  const version = ++backgroundVersion;
 
   try {
-    const src = await imageSource(ref);
+    const src = ref ? await imageSource(ref) : '';
 
-    if (version !== wallVersion) return;
+    if (version !== backgroundVersion) return;
 
     document.documentElement.style.setProperty(
       '--wall',
-      'url(' + JSON.stringify(src) + ')'
+      src ? 'url(' + JSON.stringify(src) + ')' : 'none'
     );
 
   } catch {
-    if (version === wallVersion) {
+    if (version === backgroundVersion) {
       document.documentElement.style.setProperty(
         '--wall', 'none'
       );
@@ -2023,71 +1672,65 @@ async function applyBackground(ref) {
 }
 
 function renderPublic() {
-  const s = {
-    ...DEFAULT_SETTINGS,
-    ...publicData.settings
-  };
+  const s = {...DEFAULTS, ...data.settings};
 
-  const primary = /^#[0-9a-f]{6}$/i.test(s.primaryColor)
-    ? s.primaryColor
-    : DEFAULT_SETTINGS.primaryColor;
+  document.title = s.shopName + ' | ' + s.brandName;
 
   document.documentElement.style.setProperty(
-    '--primary', primary
+    '--primary',
+    /^#[a-f0-9]{6}$/i.test(s.primaryColor)
+      ? s.primaryColor
+      : DEFAULTS.primaryColor
   );
 
-  document.title =
-    (s.shopName || 'ร้านหมามอยด์') + ' | ' +
-    (s.brandName || 'MOYED SHOP');
+  [
+    ['homeBrand', 'brandName'],
+    ['headline', 'headline'],
+    ['shopName', 'shopName'],
+    ['enterText', 'enterText'],
+    ['footerText', 'footer'],
+    ['servicesTitle', 'servicesTitle'],
+    ['creditsTitle', 'creditsTitle'],
+    ['reviewsTitle', 'reviewsTitle'],
+    ['reviewPrompt', 'reviewPrompt'],
+    ['contactTitle', 'contactTitle'],
+    ['navServices', 'servicesTitle'],
+    ['navCredits', 'creditsTitle'],
+    ['navReviews', 'reviewsTitle'],
+    ['navContacts', 'contactTitle']
+  ].forEach(([id, key]) => setText(id, s[key]));
 
-  setText('homeBrand', s.brandName);
-  setText('mainBrand', s.brandName);
-  setText('headline', s.headline);
-  setText('shopName', s.shopName);
-  setText('enterText', s.enterText);
-  setText('footerText', s.footer);
+  $('homeLogo').innerHTML = logoHTML(s.logo);
+  $('mainLogo').innerHTML = logoHTML(s.logo);
 
-  setText('servicesTitle', s.servicesTitle);
-  setText('creditsTitle', s.creditsTitle);
-  setText('reviewsTitle', s.reviewsTitle);
-  setText('reviewPrompt', s.reviewPrompt);
-  setText('contactTitle', s.contactTitle);
-
-  setText('navServices', s.servicesTitle);
-  setText('navCredits', s.creditsTitle);
-  setText('navReviews', s.reviewsTitle);
-  setText('navContacts', s.contactTitle);
-
-  renderLogo('homeLogo', s.logo);
-  renderLogo('mainLogo', s.logo);
-
-  applyBackground(s.background);
+  background(s.background);
 
   $('homeBanner').innerHTML = s.banner
     ? `
-      <div class="banner-image">
+      <div class="banner photo">
         <img data-ref="${esc(s.banner)}"
              alt="แบนเนอร์ร้าน">
       </div>
     `
     : `
-      <div class="welcome-banner">
+      <div class="banner">
         <div class="flex justify-center">
           ${icon('heart-handshake')}
         </div>
 
         <h2>${esc(s.welcome)}</h2>
-        <p class="preline">${esc(s.description)}</p>
+        <p>${esc(s.description)}</p>
 
-        <div class="flex flex-wrap
-                    justify-center gap-4 mt-5 text-sm">
-          <span class="flex gap-2 items-center">
+        <div class="flex flex-wrap justify-center gap-4 mt-5 text-sm">
+          <span class="flex items-center gap-2">
             ${icon('package')} บริการ
           </span>
-          <span class="flex gap-2 items-center">
+
+          <span class="flex items-center gap-2">
             ${icon('images')} ตัวอย่างงาน
           </span>
-          <span class="flex gap-2 items-center">
+
+          <span class="flex items-center gap-2">
             ${icon('star')} รีวิวลูกค้า
           </span>
         </div>
@@ -2099,26 +1742,19 @@ function renderPublic() {
   renderReviews();
   renderContacts();
 
-  refreshIcons();
+  icons();
   mountImages();
 }
 
-function serviceCard(item) {
-  const link = safeURL(item.link);
+function serviceCard(row) {
+  const link = safeURL(row.link);
 
   return `
     <article class="card">
-      ${media(item.image, item.title)}
-
-      <h3>${esc(item.title)}</h3>
-
-      ${item.description ? `
-        <p class="preline">${esc(item.description)}</p>
-      ` : ''}
-
-      ${item.price ? `
-        <div class="price">${esc(item.price)}</div>
-      ` : ''}
+      ${media(row.image, row.title)}
+      <h3>${esc(row.title)}</h3>
+      <p>${esc(row.description)}</p>
+      <div class="price">${esc(row.price)}</div>
 
       ${link ? `
         <a class="btn primary small"
@@ -2137,71 +1773,61 @@ function serviceCard(item) {
 }
 
 function renderServices() {
-  const services = publicData.services || [];
-  const categories = publicData.categories || [];
-
-  const groups = categories.map(category => ({
-    title: category.title,
-    items: services.filter(
-      item => item.category === category.id
+  const groups = data.categories.map(c => ({
+    title: c.title,
+    rows: data.services.filter(
+      row => row.category === c.id
     )
   }));
 
-  const uncategorized = services.filter(item =>
-    !categories.some(c => c.id === item.category)
+  const others = data.services.filter(row =>
+    !data.categories.some(c => c.id === row.category)
   );
 
-  if (uncategorized.length) {
+  if (others.length) {
     groups.push({
       title: 'บริการอื่น ๆ',
-      items: uncategorized
+      rows: others
     });
   }
 
   $('servicesList').innerHTML = groups.length
     ? groups.map(group => `
-        <section class="category">
-          <h3 class="category-title">
-            ${icon('folder-open')}
-            ${esc(group.title)}
-          </h3>
+      <section class="category">
 
-          ${group.items.length ? `
-            <div class="rail">
-              ${group.items.map(serviceCard).join('')}
-            </div>
-          ` : emptyState('ยังไม่มีบริการในหมวดนี้')}
-        </section>
-      `).join('')
-    : emptyState(
-        dataReady
-          ? 'ยังไม่มีบริการในขณะนี้'
-          : 'กำลังรอข้อมูลจากร้าน'
-      );
+        <h3 class="category-title">
+          ${icon('folder-open')}
+          ${esc(group.title)}
+        </h3>
+
+        ${group.rows.length ? `
+          <div class="rail">
+            ${group.rows.map(serviceCard).join('')}
+          </div>
+        ` : empty('ยังไม่มีบริการในหมวดนี้')}
+
+      </section>
+    `).join('')
+    : empty('ยังไม่มีบริการ');
 }
 
 function renderCredits() {
-  const items = publicData.credits || [];
-
-  $('creditsList').innerHTML = items.length
-    ? items.map(item => `
-        <article class="card">
-          ${media(item.image, item.title)}
-          <h3>${esc(item.title)}</h3>
-          <p class="preline">${esc(item.description)}</p>
-        </article>
-      `).join('')
-    : emptyState('ยังไม่มีตัวอย่างงานและเครดิต');
+  $('creditsList').innerHTML = data.credits.length
+    ? data.credits.map(row => `
+      <article class="card">
+        ${media(row.image, row.title)}
+        <h3>${esc(row.title)}</h3>
+        <p>${esc(row.description)}</p>
+      </article>
+    `).join('')
+    : empty('ยังไม่มีตัวอย่างงานและเครดิต');
 }
 
 function ratingHTML(value) {
-  const rating = Number(value || 0);
-
   return `
-    <div class="rating-display"
-         aria-label="${rating} จาก 5 ดาว">
-      ${Array.from({ length: 5 }, (_, index) => `
-        <span class="${index < rating ? 'gold' : ''}">
+    <div class="rating" aria-label="${Number(value)} จาก 5 ดาว">
+      ${Array.from({length: 5}, (_, i) => `
+        <span class="${i < Number(value) ? 'gold' : ''}">
           ${icon('star')}
         </span>
       `).join('')}
@@ -2209,291 +1835,183 @@ function ratingHTML(value) {
   `;
 }
 
-function displayDate(value) {
-  if (!value) return '';
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
-
-  return date.toLocaleDateString('th-TH', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric'
-  });
-}
-
 function renderReviews() {
-  const reviews = publicData.reviews || [];
+  const rows = data.reviews;
 
-  if (reviews.length) {
-    const average = reviews.reduce(
-      (sum, item) => sum + Number(item.rating || 0),
-      0
-    ) / reviews.length;
+  if (rows.length) {
+    const average = rows.reduce(
+      (sum, row) => sum + Number(row.rating || 0), 0
+    ) / rows.length;
 
-    $('reviewSummary').innerHTML = `
-      <div class="inline-flex items-center gap-2
-                  bg-white rounded-full px-5 py-3">
-        ${icon('star')}
-        ${average.toFixed(1)} / 5
-        <span class="text-xs">
-          จาก ${reviews.length} รีวิว
-        </span>
-      </div>
-    `;
+    setText(
+      'reviewSummary',
+      average.toFixed(1) + ' / 5 จาก ' + rows.length + ' รีวิว'
+    );
   } else {
-    $('reviewSummary').textContent = '';
+    setText('reviewSummary', '');
   }
 
-  $('reviewsList').innerHTML = reviews.length
-    ? reviews.map(item => `
-        <article class="card">
-
-          <div class="flex items-center gap-2">
-            ${icon('user-round')}
-            <h3>${esc(item.name)}</h3>
-          </div>
-
-          ${ratingHTML(item.rating)}
-
-          <p class="preline">${esc(item.message)}</p>
-
-          ${item.image
-            ? media(item.image, 'รูปรีวิว')
-            : ''}
-
-          <p class="text-xs opacity-70">
-            ${esc(displayDate(item.created))}
-          </p>
-
-        </article>
-      `).join('')
-    : emptyState('ยังไม่มีรีวิวจากลูกค้า');
+  $('reviewsList').innerHTML = rows.length
+    ? rows.map(row => `
+      <article class="card">
+        <h3>${esc(row.name)}</h3>
+        ${ratingHTML(row.rating)}
+        <p>${esc(row.message)}</p>
+        ${row.image ? media(row.image, 'รูปรีวิว') : ''}
+      </article>
+    `).join('')
+    : empty('ยังไม่มีรีวิวจากลูกค้า');
 }
 
 function renderContacts() {
-  const items = publicData.contacts || [];
+  $('contactsList').innerHTML = data.contacts.length
+    ? data.contacts.map(row => {
+      const link = safeURL(row.link);
 
-  $('contactsList').innerHTML = items.length
-    ? items.map(item => {
-        const link = safeURL(item.link);
+      return `
+        <article class="contact">
+          ${media(row.image, row.title)}
 
-        return `
-          <article class="contact-card">
-            ${media(item.image, item.title)}
+          <div>
+            <h3>${esc(row.title)}</h3>
+            <p>${esc(row.subtitle)}</p>
 
-            <div>
-              <h3>${esc(item.title)}</h3>
-
-              <p>${esc(item.subtitle)}</p>
-
-              ${link ? `
-                <a class="btn small"
-                   href="${esc(link)}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                  ${icon('external-link')}
-                  เข้าร้าน
-                </a>
-              ` : ''}
-            </div>
-          </article>
-        `;
-      }).join('')
-    : emptyState('ร้านยังไม่ได้เพิ่มช่องทางติดต่อ');
+            ${link ? `
+              <a class="btn small"
+                 href="${esc(link)}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                ${icon('external-link')} เข้าร้าน
+              </a>
+            ` : ''}
+          </div>
+        </article>
+      `;
+    }).join('')
+    : empty('ยังไม่มีช่องทางติดต่อ');
 }
 
-/* ==================== NAVIGATION ==================== */
-
 function showPage(page) {
-  const allowed = [
-    'home',
-    'services',
-    'credits',
-    'reviews',
-    'contacts'
+  const pages = [
+    'services', 'credits', 'reviews', 'contacts'
   ];
 
-  if (!allowed.includes(page)) return;
-
-  currentPage = page;
+  if (page !== 'home' && !pages.includes(page)) return;
 
   $('homePage').hidden = page !== 'home';
   $('mainPage').hidden = page === 'home';
   $('backButton').hidden = page === 'home';
 
-  [
-    'services',
-    'credits',
-    'reviews',
-    'contacts'
-  ].forEach(key => {
-    $(key + 'Page').hidden = page !== key;
+  pages.forEach(key => {
+    $(key + 'Page').hidden = key !== page;
   });
 
-  document.querySelectorAll('.nav [data-page]')
-    .forEach(button => {
-      const active = button.dataset.page === page;
-
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'auto'
+  document.querySelectorAll('.nav button').forEach(btn => {
+    const selected = btn.dataset.page === page;
+    btn.classList.toggle('active', selected);
+    btn.setAttribute('aria-pressed', String(selected));
   });
 
+  window.scrollTo(0, 0);
   mountImages();
 }
 
-/* ==================== CUSTOMER REVIEW ==================== */
+/* ---------- REVIEW FORM ---------- */
 
 function setRating(value) {
-  selectedRating = Number(value);
+  rating = Number(value);
 
-  $('ratingStars').innerHTML = Array.from(
-    { length: 5 },
-    (_, index) => {
-      const number = index + 1;
-
-      return `
-        <button type="button"
-                class="star-btn
-                  ${number <= selectedRating
-                    ? 'selected'
-                    : ''}"
-                data-rating="${number}"
-                aria-label="${number} ดาว"
-                aria-pressed="${number === selectedRating}">
-          ${icon('star')}
-        </button>
-      `;
-    }
+  $('stars').innerHTML = Array.from(
+    {length: 5},
+    (_, i) => `
+      <button type="button"
+              class="star ${i < rating ? 'selected' : ''}"
+              data-rating="${i + 1}"
+              aria-label="${i + 1} ดาว"
+              aria-pressed="${rating === i + 1}">
+        ${icon('star')}
+      </button>
+    `
   ).join('');
 
   setText(
     'ratingText',
-    selectedRating
-      ? selectedRating + ' / 5 ดาว'
-      : 'กรุณาเลือกคะแนน'
+    rating ? rating + ' / 5 ดาว' : 'กรุณาเลือกคะแนน'
   );
 
-  refreshIcons();
+  icons();
 }
 
-$('reviewImage').addEventListener('change', event => {
-  previewFile(
-    event.target,
-    'reviewPreview',
-    'reviewFileText'
-  );
-});
+$('reviewImage').onchange = event => preview(
+  event.target,
+  'reviewPreview',
+  'reviewFileName'
+);
 
-$('reviewForm').addEventListener('submit', event => {
+$('reviewForm').onsubmit = event => {
   event.preventDefault();
 
   const form = event.currentTarget;
-  const submit = form.querySelector('[type=submit]');
+  const button = form.querySelector('[type=submit]');
 
-  message('reviewMessage');
-
-  busy(submit, async () => {
+  busy(button, async () => {
     try {
-      if (!selectedRating) {
+      msg('reviewMessage');
+
+      if (!rating) {
         throw new Error('กรุณาเลือกคะแนนรีวิว');
       }
 
+      const values = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
       const file = $('reviewImage').files[0];
-      const consent = $('reviewConsent').checked;
+      const consent = $('consent').checked;
 
       if (file && !consent) {
-        throw new Error(
-          'กรุณายืนยันความยินยอมก่อนส่งรูปภาพ'
-        );
+        throw new Error('กรุณายินยอมให้แสดงรูปภาพ');
       }
 
-      const formData = new FormData(form);
-
-      const imageData = file
-        ? await compressImage(file)
-        : '';
-
       const result = await api('submitReview', {
-        name: formData.get('name'),
-        message: formData.get('message'),
-        website: formData.get('website'),
-        rating: selectedRating,
-        imageData,
-        consent
+        ...values,
+        rating,
+        consent,
+        imageData: await compress(file)
       });
 
       form.reset();
-
-      previewFile(
+      preview(
         $('reviewImage'),
         'reviewPreview',
-        'reviewFileText'
+        'reviewFileName'
       );
 
       setRating(0);
-
-      message('reviewMessage', result.message);
-      notify(result.message);
+      msg('reviewMessage', result.message);
+      toast(result.message);
 
       await loadPublic();
 
     } catch (error) {
-      message('reviewMessage', error.message, true);
+      msg('reviewMessage', error.message, true);
     }
-  }, 'กำลังส่งรีวิว...');
-});
+  });
+};
 
-/* ==================== IMAGE VIEWER ==================== */
-
-async function openImage(ref) {
-  const version = ++imageViewVersion;
-
-  $('fullImage').removeAttribute('src');
-  $('imageLoading').hidden = false;
-  $('imageError').hidden = true;
-
-  showDialog('imageDialog');
-
-  try {
-    const src = await imageSource(ref);
-
-    if (version !== imageViewVersion) return;
-
-    $('fullImage').onerror = () => {
-      message('imageError', 'ไม่สามารถแสดงรูปภาพได้', true);
-    };
-
-    $('fullImage').src = src;
-
-  } catch (error) {
-    if (version !== imageViewVersion) return;
-    message('imageError', error.message, true);
-
-  } finally {
-    if (version === imageViewVersion) {
-      $('imageLoading').hidden = true;
-    }
-  }
-}
-
-/* ==================== ADMIN LOGIN ==================== */
+/* ---------- ADMIN LOGIN ---------- */
 
 function clearAdmin() {
-  adminToken = '';
+  token = '';
   adminData = null;
   imageCache.clear();
 
+  cleanupPreviews($('adminContent'));
+  cleanupPreviews($('editorFields'));
+
   $('adminContent').innerHTML = '';
-  $('adminPassword').value = '';
+  $('editorFields').innerHTML = '';
+  $('password').value = '';
 
   closeDialog('editorDialog');
   closeDialog('confirmDialog');
@@ -2501,249 +2019,218 @@ function clearAdmin() {
   closeDialog('adminDialog');
 }
 
-function handleAdminError(error) {
+function adminError(error, target) {
   if (/เซสชันหมดอายุ/.test(error.message)) {
     clearAdmin();
-
-    message(
-      'loginMessage',
-      error.message,
-      true
-    );
-
-    showDialog('loginDialog');
+    msg('loginMessage', error.message, true);
+    openDialog('loginDialog');
+  } else if (target && $(target)) {
+    msg(target, error.message, true);
   } else {
-    notify(error.message, true);
+    toast(error.message, true);
   }
 }
 
-async function refreshAdminData() {
+async function refreshAdmin() {
   adminData = await api('getAdmin', {}, true);
   renderAdmin();
 }
 
-$('adminButton').addEventListener('click', async () => {
-  if (!adminToken) {
-    message('loginMessage');
-    showDialog('loginDialog');
+async function refreshAll() {
+  await Promise.all([
+    refreshAdmin(),
+    loadPublic()
+  ]);
+}
+
+$('adminButton').onclick = async () => {
+  if (!token) {
+    msg('loginMessage');
+    openDialog('loginDialog');
     return;
   }
 
-  showDialog('adminDialog');
+  openDialog('adminDialog');
 
   try {
-    await refreshAdminData();
+    await refreshAdmin();
   } catch (error) {
-    handleAdminError(error);
+    adminError(error);
   }
-});
+};
 
-$('loginForm').addEventListener('submit', event => {
+$('loginForm').onsubmit = event => {
   event.preventDefault();
 
   const button = event.currentTarget
     .querySelector('[type=submit]');
 
-  message('loginMessage');
-
   busy(button, async () => {
     try {
+      msg('loginMessage');
+
       const result = await api('login', {
-        password: $('adminPassword').value
+        password: $('password').value
       });
 
-      adminToken = result.token;
-      $('adminPassword').value = '';
+      token = result.token;
+      $('password').value = '';
 
-      await refreshAdminData();
+      await refreshAdmin();
 
       closeDialog('loginDialog');
-      showDialog('adminDialog');
-
-      notify('เข้าสู่ระบบเรียบร้อย');
+      openDialog('adminDialog');
 
     } catch (error) {
-      adminToken = '';
-      message('loginMessage', error.message, true);
+      token = '';
+      msg('loginMessage', error.message, true);
     }
-  }, 'กำลังเข้าสู่ระบบ...');
-});
+  });
+};
 
-$('logoutButton').addEventListener('click', event => {
+$('logout').onclick = event => {
   busy(event.currentTarget, async () => {
     try {
       await api('logout', {}, true);
-    } catch {
-      // ล้างเซสชันฝั่งเบราว์เซอร์แม้เครือข่ายขัดข้อง
-    }
+    } catch {}
 
     clearAdmin();
-    renderPublic();
-
-    notify('ออกจากระบบเรียบร้อย');
+    toast('ออกจากระบบแล้ว');
   });
-});
+};
 
-$('adminRefresh').addEventListener('click', event => {
+$('refreshAdmin').onclick = event => {
   busy(event.currentTarget, async () => {
     try {
-      await Promise.all([
-        refreshAdminData(),
-        loadPublic()
-      ]);
-
-      notify('โหลดข้อมูลล่าสุดแล้ว');
-
+      await refreshAll();
+      toast('โหลดข้อมูลล่าสุดแล้ว');
     } catch (error) {
-      handleAdminError(error);
+      adminError(error);
     }
   });
-});
+};
 
-/* ==================== ADMIN DASHBOARD ==================== */
+/* ---------- ADMIN DASHBOARD ---------- */
 
-function statusLabel(status) {
-  return ({
-    published: 'เผยแพร่แล้ว',
-    hidden: 'ซ่อนอยู่',
-    pending: 'รออนุมัติ'
-  })[status] || 'ไม่เผยแพร่';
+function tabName(key) {
+  return TABS.find(row => row[0] === key)?.[1] || key;
 }
 
-function adminLabel(table) {
-  return ADMIN_TABS.find(
-    item => item[0] === table
-  )?.[1] || table;
+function statusName(status) {
+  return ({
+    published: 'เผยแพร่แล้ว',
+    pending: 'รออนุมัติ',
+    hidden: 'ซ่อนอยู่'
+  })[status] || 'ซ่อนอยู่';
 }
 
 function renderAdmin() {
   if (!adminData) return;
 
-  $('adminNav').innerHTML = ADMIN_TABS.map(
+  cleanupPreviews($('adminContent'));
+
+  $('adminNav').innerHTML = TABS.map(
     ([key, label, symbol]) => `
-      <button type="button"
-              class="btn small
-                ${adminTab === key ? 'active' : ''}"
-              data-admin-tab="${key}">
-        ${icon(symbol)}
-        ${esc(label)}
+      <button class="btn small ${tab === key ? 'active' : ''}"
+              data-tab="${key}">
+        ${icon(symbol)} ${esc(label)}
+
         ${key === 'reviews' ? `
-          <span>
-            (${adminData.reviews.filter(
-              row => row.status === 'pending'
-            ).length})
-          </span>
+          (${adminData.reviews.filter(
+            row => row.status === 'pending'
+          ).length})
         ` : ''}
       </button>
     `
   ).join('');
 
-  if (adminTab === 'settings') {
+  if (tab === 'settings') {
     renderSettings();
-  } else if (adminTab === 'security') {
+  } else if (tab === 'security') {
     renderSecurity();
   } else {
     renderAdminList();
   }
 
-  refreshIcons();
-  mountImages($('adminDialog'));
+  icons();
+  mountImages();
 }
 
 function renderAdminList() {
-  const rows = adminData[adminTab] || [];
+  const rows = adminData[tab] || [];
 
   $('adminContent').innerHTML = `
-    <div class="admin-toolbar">
-      <h3>${esc(adminLabel(adminTab))}
-          (${rows.length})</h3>
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+      <h3 class="text-lg font-medium">
+        ${esc(tabName(tab))} (${rows.length})
+      </h3>
 
-      <button class="btn primary small" data-add-item>
-        ${icon('plus')}
-        เพิ่มรายการ
+      <button class="btn primary small" data-add>
+        ${icon('plus')} เพิ่มรายการ
       </button>
     </div>
 
     ${rows.length ? rows.map(row => `
       <article class="admin-row">
 
-        ${media(
-          row.image,
-          row.title || row.name,
-          false
-        )}
+        ${media(row.image, row.title || row.name, false)}
 
         <div>
           <h4>${esc(row.title || row.name)}</h4>
 
           <p>${esc(
-            row.message ||
-            row.description ||
-            row.subtitle ||
-            row.price ||
-            ''
-          ).slice(0, 160)}</p>
+            String(
+              row.message ||
+              row.description ||
+              row.subtitle ||
+              row.price ||
+              ''
+            ).slice(0, 150)
+          )}</p>
 
           <span class="status ${esc(row.status)}">
-            ${esc(statusLabel(row.status))}
+            ${esc(statusName(row.status))}
           </span>
         </div>
 
-        <div class="row-actions">
-
+        <div class="actions">
           <button class="btn small"
-                  data-edit-item="${esc(row.id)}">
-            ${icon('pencil')}
-            แก้ไข
+                  data-edit="${esc(row.id)}">
+            ${icon('pencil')} แก้ไข
           </button>
 
           <button class="btn small danger"
-                  data-delete-item="${esc(row.id)}">
-            ${icon('trash-2')}
-            ลบ
+                  data-delete="${esc(row.id)}">
+            ${icon('trash-2')} ลบ
           </button>
-
         </div>
 
       </article>
-    `).join('') : emptyState('ยังไม่มีรายการ กดเพิ่มรายการได้เลย')}
+    `).join('') : empty('ยังไม่มีรายการ กดเพิ่มรายการได้เลย')}
   `;
 }
 
-/* ==================== ADMIN FORM HELPERS ==================== */
+/* ---------- FORM BUILDERS ---------- */
 
-function inputField(
-  name,
-  label,
-  value = '',
-  type = 'text',
-  required = false
-) {
+function field(name, label, value = '', type = 'text', required = false) {
   return `
     <div class="field">
-      <label for="field-${esc(name)}">
-        ${esc(label)}
-      </label>
+      <label for="field-${esc(name)}">${esc(label)}</label>
 
-      <input type="${esc(type)}"
-             id="field-${esc(name)}"
+      <input id="field-${esc(name)}"
              name="${esc(name)}"
+             type="${esc(type)}"
              value="${esc(value)}"
              ${required ? 'required' : ''}
-             ${type === 'number' ? 'step="1"' : ''}
-             ${type === 'url'
-               ? 'placeholder="https://"'
-               : ''}>
+             ${type === 'number' ? 'step="1"' : ''}>
     </div>
   `;
 }
 
-function textareaField(name, label, value = '', required = false) {
+function area(name, label, value = '', required = false) {
   return `
     <div class="field">
-      <label for="field-${esc(name)}">
-        ${esc(label)}
-      </label>
+      <label for="field-${esc(name)}">${esc(label)}</label>
 
       <textarea id="field-${esc(name)}"
                 name="${esc(name)}"
@@ -2752,221 +2239,182 @@ function textareaField(name, label, value = '', required = false) {
   `;
 }
 
-function selectField(name, label, options, selected) {
+function select(name, label, options, value) {
   return `
     <div class="field">
-      <label for="field-${esc(name)}">
-        ${esc(label)}
-      </label>
+      <label for="field-${esc(name)}">${esc(label)}</label>
 
       <select id="field-${esc(name)}"
               name="${esc(name)}">
-
-        ${options.map(([value, title]) => `
-          <option value="${esc(value)}"
-            ${String(value) === String(selected)
-              ? 'selected'
-              : ''}>
+        ${options.map(([key, title]) => `
+          <option value="${esc(key)}"
+            ${String(key) === String(value) ? 'selected' : ''}>
             ${esc(title)}
           </option>
         `).join('')}
-
       </select>
     </div>
   `;
 }
 
-/* ==================== ITEM EDITOR ==================== */
+function uploadField(key, label) {
+  return `
+    <label class="upload" for="upload-${key}">
+      ${icon('image-up')}
+      <span id="filename-${key}">${esc(label)}</span>
+    </label>
+
+    <input type="file"
+           class="file"
+           id="upload-${key}"
+           accept="image/*">
+
+    <img class="preview"
+         id="preview-${key}"
+         alt="ตัวอย่างรูปภาพ"
+         hidden>
+  `;
+}
+
+function bindUpload(key) {
+  $('upload-' + key).onchange = event => preview(
+    event.target,
+    'preview-' + key,
+    'filename-' + key
+  );
+}
+
+/* ---------- ADD / EDIT ITEM ---------- */
 
 function openEditor(id = '') {
-  editorTable = adminTab;
-  editorId = id;
-
   const row = id
-    ? adminData[editorTable].find(
-        item => item.id === id
-      )
+    ? adminData[tab].find(item => item.id === id)
     : {};
 
-  if (!row) {
-    notify('ไม่พบรายการ', true);
-    return;
-  }
+  if (!row) return;
+
+  editing = {table: tab, id};
 
   setText(
     'editorTitle',
-    (id ? 'แก้ไข' : 'เพิ่ม') +
-      ' ' + adminLabel(editorTable)
+    (id ? 'แก้ไข ' : 'เพิ่ม ') + tabName(tab)
   );
 
-  let fields = '';
+  let html = '';
 
-  if (editorTable === 'reviews') {
-    fields += inputField('name', 'ชื่อลูกค้า', row.name);
+  if (tab === 'reviews') {
+    html += field('name', 'ชื่อลูกค้า', row.name);
 
-    fields += textareaField(
-      'message',
-      'ข้อความรีวิว',
-      row.message,
-      true
+    html += area(
+      'message', 'ข้อความรีวิว', row.message, true
     );
 
-    fields += selectField(
-      'rating',
-      'คะแนนรีวิว',
+    html += select(
+      'rating', 'คะแนน',
       [1,2,3,4,5].map(n => [n, n + ' ดาว']),
       row.rating || '5'
     );
 
   } else {
-    fields += inputField(
-      'title',
-      'ชื่อรายการ',
-      row.title,
-      'text',
-      true
+    html += field(
+      'title', 'ชื่อรายการ', row.title, 'text', true
     );
   }
 
-  if (editorTable === 'services') {
-    fields += selectField(
+  if (tab === 'services') {
+    html += select(
       'category',
-      'หมวดหมู่สินค้า',
+      'หมวดหมู่',
       [
         ['', 'ไม่ระบุหมวดหมู่'],
-        ...adminData.categories.map(
-          item => [item.id, item.title]
-        )
+        ...adminData.categories.map(c => [c.id, c.title])
       ],
       row.category || ''
     );
 
-    fields += textareaField(
-      'description',
-      'รายละเอียดบริการ',
-      row.description
+    html += area(
+      'description', 'รายละเอียด', row.description
     );
 
-    fields += inputField(
-      'price',
-      'ราคา / ข้อความแสดงราคา',
-      row.price
-    );
+    html += field('price', 'ราคา', row.price);
 
-    fields += inputField(
-      'link',
-      'ลิงก์สั่งซื้อ (ไม่บังคับ)',
-      row.link,
-      'url'
+    html += field(
+      'link', 'ลิงก์สั่งซื้อ', row.link, 'url'
     );
   }
 
-  if (editorTable === 'credits') {
-    fields += textareaField(
-      'description',
-      'รายละเอียดผลงาน',
-      row.description
+  if (tab === 'credits') {
+    html += area(
+      'description', 'รายละเอียดผลงาน', row.description
     );
   }
 
-  if (editorTable === 'contacts') {
-    fields += textareaField(
-      'subtitle',
-      'รายละเอียด / ID ติดต่อ',
-      row.subtitle
+  if (tab === 'contacts') {
+    html += area(
+      'subtitle', 'รายละเอียด / ID ติดต่อ', row.subtitle
     );
 
-    fields += inputField(
-      'link',
-      'ลิงก์เข้าร้าน',
-      row.link,
-      'url'
+    html += field(
+      'link', 'ลิงก์เข้าร้าน', row.link, 'url'
     );
   }
 
-  if (editorTable !== 'categories') {
-    fields += `
+  if (tab !== 'categories') {
+    html += `
       <div class="field">
-
         <label>รูปภาพรายการ</label>
 
         ${row.image ? `
-          <div class="max-w-[160px] mx-auto">
-            ${media(row.image, 'รูปภาพเดิม')}
+          <div class="max-w-[150px] mx-auto">
+            ${media(row.image, 'รูปเดิม')}
           </div>
         ` : ''}
 
-        <label class="file-label" for="editorImage">
-          ${icon('image-up')}
-          <span id="editorFileText">
-            อัปโหลดรูปภาพ
-          </span>
-        </label>
-
-        <input type="file"
-               accept="image/*"
-               class="file-input"
-               id="editorImage">
-
-        <img class="file-preview"
-             id="editorPreview"
-             alt="รูปภาพตัวอย่าง"
-             hidden>
+        ${uploadField('item', 'อัปโหลดรูปภาพ')}
 
         ${row.image ? `
           <label class="consent">
             <input type="checkbox" id="removeImage">
-            ลบรูปภาพเดิมออกจากรายการ
+            ลบรูปเดิมออก
           </label>
         ` : ''}
-
       </div>
     `;
   }
 
-  fields += inputField(
+  html += field(
     'order',
     'ลำดับการแสดง (เลขน้อยแสดงก่อน)',
     row.order || '0',
     'number'
   );
 
-  const options = [
+  const statuses = [
     ['published', 'เผยแพร่บนเว็บไซต์'],
     ['hidden', 'ซ่อนจากเว็บไซต์']
   ];
 
-  if (editorTable === 'reviews') {
-    options.push(['pending', 'รออนุมัติ']);
+  if (tab === 'reviews') {
+    statuses.push(['pending', 'รออนุมัติ']);
   }
 
-  fields += selectField(
-    'status',
-    'สถานะการเผยแพร่',
-    options,
+  html += select(
+    'status', 'สถานะ', statuses,
     row.status || 'published'
   );
 
-  $('editorFields').innerHTML = fields;
+  cleanupPreviews($('editorFields'));
 
-  message('editorMessage');
+  $('editorFields').innerHTML = html;
 
-  if ($('editorImage')) {
-    $('editorImage').addEventListener(
-      'change',
-      event => previewFile(
-        event.target,
-        'editorPreview',
-        'editorFileText'
-      )
-    );
-  }
+  if ($('upload-item')) bindUpload('item');
 
-  showDialog('editorDialog');
-  mountImages($('editorDialog'));
+  msg('editorMessage');
+  openDialog('editorDialog');
+  mountImages();
 }
 
-$('editorForm').addEventListener('submit', event => {
+$('editorForm').onsubmit = event => {
   event.preventDefault();
 
   const form = event.currentTarget;
@@ -2974,100 +2422,60 @@ $('editorForm').addEventListener('submit', event => {
 
   busy(button, async () => {
     try {
-      message('editorMessage');
+      msg('editorMessage');
+
+      const current = {...editing};
 
       const item = Object.fromEntries(
         new FormData(form).entries()
       );
 
-      item.id = editorId;
-
-      const file = $('editorImage')?.files[0];
-
-      const imageData = file
-        ? await compressImage(file)
-        : '';
+      item.id = current.id;
 
       const result = await api('saveItem', {
-        table: editorTable,
+        table: current.table,
         item,
-        imageData,
-        removeImage:
-          $('removeImage')?.checked || false
+        imageData: await compress(
+          $('upload-item')?.files[0]
+        ),
+        removeImage: $('removeImage')?.checked || false
       }, true);
 
       closeDialog('editorDialog');
+      toast(result.message);
 
-      notify(result.message);
-
-      await Promise.all([
-        refreshAdminData(),
-        loadPublic()
-      ]);
+      await refreshAll();
 
     } catch (error) {
-      if (/เซสชันหมดอายุ/.test(error.message)) {
-        handleAdminError(error);
-      } else {
-        message('editorMessage', error.message, true);
-        notify(error.message, true);
-      }
+      adminError(error, 'editorMessage');
     }
-  }, 'กำลังบันทึก...');
-});
+  });
+};
 
-/* ==================== DELETE ITEM ==================== */
+/* ---------- DELETE ITEM ---------- */
 
-function askConfirm(text, callback) {
-  setText('confirmText', text);
-  message('confirmMessage');
-
-  confirmAction = callback;
-
-  showDialog('confirmDialog');
-}
-
-function deleteItem(id) {
-  const table = adminTab;
-
-  askConfirm(
-    'ต้องการลบรายการนี้ออกจากระบบหรือไม่?',
-    async () => {
-      const result = await api('deleteItem', {
-        table,
-        id
-      }, true);
-
-      closeDialog('confirmDialog');
-      notify(result.message);
-
-      await Promise.all([
-        refreshAdminData(),
-        loadPublic()
-      ]);
-    }
-  );
-}
-
-$('confirmButton').addEventListener('click', event => {
-  if (!confirmAction) return;
+$('confirmDelete').onclick = event => {
+  if (!deleting) return;
 
   busy(event.currentTarget, async () => {
     try {
-      await confirmAction();
-      confirmAction = null;
+      const result = await api(
+        'deleteItem', deleting, true
+      );
+
+      closeDialog('confirmDialog');
+      deleting = null;
+
+      toast(result.message);
+      await refreshAll();
 
     } catch (error) {
-      if (/เซสชันหมดอายุ/.test(error.message)) {
-        handleAdminError(error);
-      } else {
-        message('confirmMessage', error.message, true);
-      }
+      adminError(error, 'confirmMessage');
     }
   });
-});
+};
 
-/* ==================== WEBSITE SETTINGS ==================== */
+/* ---------- WEBSITE SETTINGS ---------- */
 
 function renderSettings() {
   const s = adminData.settings;
@@ -3078,16 +2486,16 @@ function renderSettings() {
     ['headline', 'หัวข้อหน้าแรก'],
     ['welcome', 'ข้อความต้อนรับ'],
     ['description', 'รายละเอียดหน้าแรก'],
-    ['enterText', 'ข้อความปุ่มเข้าเว็บ'],
+    ['enterText', 'ข้อความปุ่มเข้าสู่เว็บ'],
     ['servicesTitle', 'ชื่อเมนูบริการ'],
-    ['creditsTitle', 'ชื่อเมนูเครดิตและผลงาน'],
+    ['creditsTitle', 'ชื่อเมนูเครดิต'],
     ['reviewsTitle', 'ชื่อเมนูรีวิว'],
-    ['reviewPrompt', 'ข้อความเชิญชวนให้รีวิว'],
+    ['reviewPrompt', 'ข้อความเชิญชวนรีวิว'],
     ['contactTitle', 'ชื่อเมนูติดต่อ'],
     ['footer', 'ข้อความท้ายเว็บไซต์']
   ];
 
-  const imageSettings = [
+  const imageFields = [
     ['logo', 'โลโก้ร้าน'],
     ['background', 'พื้นหลังเว็บไซต์'],
     ['banner', 'แบนเนอร์หน้าแรก']
@@ -3104,24 +2512,24 @@ function renderSettings() {
 
         ${fields.map(([key, label]) =>
           key === 'description'
-            ? textareaField(key, label, s[key])
-            : inputField(key, label, s[key])
+            ? area(key, label, s[key])
+            : field(key, label, s[key])
         ).join('')}
 
-        ${inputField(
+        ${field(
           'primaryColor',
-          'สีหลักของเว็บไซต์',
+          'สีหลักเว็บไซต์',
           /^#[0-9a-f]{6}$/i.test(s.primaryColor)
             ? s.primaryColor
             : '#568DBD',
           'color'
         )}
 
-        ${selectField(
+        ${select(
           'autoPublish',
-          'การเผยแพร่รีวิวลูกค้า',
+          'การเผยแพร่รีวิว',
           [
-            ['no', 'ตรวจสอบและอนุมัติก่อนเผยแพร่'],
+            ['no', 'รอแอดมินอนุมัติ'],
             ['yes', 'เผยแพร่ทันที']
           ],
           s.autoPublish
@@ -3129,321 +2537,250 @@ function renderSettings() {
 
       </div>
 
-      ${imageSettings.map(([key, label]) => `
+      ${imageFields.map(([key, label]) => `
         <div class="setting-image">
 
-          <h4 class="font-medium mb-3">
-            ${esc(label)}
-          </h4>
+          <h4 class="font-medium mb-3">${esc(label)}</h4>
 
           ${s[key] ? `
-            <div class="max-w-[140px] mb-3">
+            <div class="max-w-[150px] mb-3">
               ${media(s[key], label)}
             </div>
           ` : ''}
 
-          <div class="field">
-            <label for="setting-${key}">
-              รูปปัจจุบัน / URL (ไม่จำเป็นต้องแก้)
-            </label>
+          ${field(
+            key,
+            'รูปปัจจุบัน / URL (ไม่ต้องแก้ก็ได้)',
+            s[key]
+          )}
 
-            <input type="text"
-                   name="${key}"
-                   id="setting-${key}"
-                   value="${esc(s[key] || '')}">
-          </div>
-
-          <label class="file-label" for="upload-${key}">
-            ${icon('image-up')}
-            <span id="filename-${key}">
-              อัปโหลด${esc(label)}ใหม่
-            </span>
-          </label>
-
-          <input type="file"
-                 id="upload-${key}"
-                 class="file-input"
-                 accept="image/*">
-
-          <img class="file-preview"
-               id="preview-${key}"
-               alt="ตัวอย่าง${esc(label)}"
-               hidden>
+          ${uploadField(key, 'อัปโหลด' + label)}
 
           <button type="button"
                   class="btn small mt-3"
-                  data-clear-setting="${key}">
-            ${icon('trash-2')}
-            นำรูปออก
+                  data-clear="${key}">
+            ${icon('trash-2')} นำรูปออก
           </button>
 
         </div>
       `).join('')}
 
-      <div id="settingsMessage"
-           class="form-message error mb-3"
-           hidden></div>
+      <div class="message error" id="settingsMessage" hidden></div>
 
       <button class="btn primary w-full" type="submit">
-        ${icon('save')}
-        บันทึกการตั้งค่าเว็บไซต์
+        ${icon('save')} บันทึกการตั้งค่า
       </button>
 
     </form>
   `;
 
-  imageSettings.forEach(([key]) => {
-    $('upload-' + key).addEventListener('change', event => {
-      previewFile(
-        event.target,
-        'preview-' + key,
-        'filename-' + key
-      );
-    });
-  });
+  imageFields.forEach(([key]) => bindUpload(key));
 
-  $('settingsForm').addEventListener(
-    'submit',
-    saveWebsiteSettings
-  );
-}
+  $('settingsForm').onsubmit = event => {
+    event.preventDefault();
 
-async function saveWebsiteSettings(event) {
-  event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('[type=submit]');
 
-  const form = event.currentTarget;
-  const button = form.querySelector('[type=submit]');
+    busy(button, async () => {
+      try {
+        msg('settingsMessage');
 
-  await busy(button, async () => {
-    try {
-      message('settingsMessage');
+        const values = Object.fromEntries(
+          new FormData(form).entries()
+        );
 
-      const values = Object.fromEntries(
-        new FormData(form).entries()
-      );
+        const images = {};
 
-      const images = {};
+        for (const key of ['logo', 'background', 'banner']) {
+          const file = $('upload-' + key).files[0];
 
-      for (const key of ['logo', 'background', 'banner']) {
-        const file = $('upload-' + key).files[0];
-
-        if (file) {
-          images[key] = await compressImage(
-            file,
-            key === 'background' ? 1700 : 1400
-          );
+          if (file) {
+            images[key] = await compress(
+              file,
+              key === 'background' ? 1700 : 1400
+            );
+          }
         }
+
+        const result = await api('saveSettings', {
+          values,
+          images
+        }, true);
+
+        toast(result.message);
+        await refreshAll();
+
+      } catch (error) {
+        adminError(error, 'settingsMessage');
       }
-
-      const result = await api('saveSettings', {
-        values,
-        images
-      }, true);
-
-      notify(result.message);
-
-      await Promise.all([
-        refreshAdminData(),
-        loadPublic()
-      ]);
-
-    } catch (error) {
-      if (/เซสชันหมดอายุ/.test(error.message)) {
-        handleAdminError(error);
-      } else {
-        message('settingsMessage', error.message, true);
-      }
-    }
-  }, 'กำลังบันทึกเว็บไซต์...');
+    });
+  };
 }
 
-/* ==================== CHANGE PASSWORD ==================== */
+/* ---------- CHANGE PASSWORD ---------- */
 
 function renderSecurity() {
   $('adminContent').innerHTML = `
     <div class="panel">
 
-      <h3 class="text-lg font-medium mb-5">
-        เปลี่ยนรหัสผ่านแอดมิน
+      <h3 class="text-lg font-medium mb-4">
+        เปลี่ยนรหัสผ่าน
       </h3>
 
       <form id="passwordForm">
 
-        <div class="field">
-          <label for="oldPassword">รหัสผ่านเดิม</label>
-          <input type="password"
-                 id="oldPassword"
-                 required
-                 autocomplete="current-password">
-        </div>
+        ${field(
+          'oldPassword', 'รหัสผ่านเดิม',
+          '', 'password', true
+        )}
 
-        <div class="field">
-          <label for="newPassword">รหัสผ่านใหม่</label>
-          <input type="password"
-                 id="newPassword"
-                 minlength="12"
-                 maxlength="128"
-                 required
-                 autocomplete="new-password">
-          <p class="text-xs">
-            ใช้รหัสผ่านอย่างน้อย 12 ตัวอักษร
-          </p>
-        </div>
+        ${field(
+          'newPassword', 'รหัสผ่านใหม่ (อย่างน้อย 12 ตัว)',
+          '', 'password', true
+        )}
 
-        <div class="field">
-          <label for="confirmPassword">
-            ยืนยันรหัสผ่านใหม่
-          </label>
-          <input type="password"
-                 id="confirmPassword"
-                 required
-                 autocomplete="new-password">
-        </div>
+        ${field(
+          'confirmPassword', 'ยืนยันรหัสผ่านใหม่',
+          '', 'password', true
+        )}
 
-        <div id="passwordMessage"
-             class="form-message error mb-3"
-             hidden></div>
+        <div class="message error"
+             id="passwordMessage" hidden></div>
 
         <button class="btn primary" type="submit">
-          ${icon('shield-check')}
-          เปลี่ยนรหัสผ่าน
+          ${icon('shield-check')} เปลี่ยนรหัสผ่าน
         </button>
 
       </form>
+
     </div>
   `;
 
-  $('passwordForm').addEventListener('submit', event => {
+  $('passwordForm').onsubmit = event => {
     event.preventDefault();
 
-    const button = event.currentTarget
-      .querySelector('[type=submit]');
+    const form = event.currentTarget;
+    const button = form.querySelector('[type=submit]');
 
     busy(button, async () => {
       try {
-        const oldPassword = $('oldPassword').value;
-        const newPassword = $('newPassword').value;
+        const values = Object.fromEntries(
+          new FormData(form).entries()
+        );
 
-        if (newPassword !== $('confirmPassword').value) {
+        if (values.newPassword !== values.confirmPassword) {
           throw new Error('รหัสผ่านใหม่ไม่ตรงกัน');
         }
 
         const result = await api('changePassword', {
-          oldPassword,
-          newPassword
+          oldPassword: values.oldPassword,
+          newPassword: values.newPassword
         }, true);
 
         clearAdmin();
-        showDialog('loginDialog');
-
-        message('loginMessage', result.message);
+        msg('loginMessage', result.message);
+        openDialog('loginDialog');
 
       } catch (error) {
-        if (/เซสชันหมดอายุ/.test(error.message)) {
-          handleAdminError(error);
-        } else {
-          message('passwordMessage', error.message, true);
-        }
+        adminError(error, 'passwordMessage');
       }
     });
-  });
+  };
 }
 
-/* ==================== EVENT DELEGATION ==================== */
+/* ---------- EVENTS ---------- */
 
 document.addEventListener('click', event => {
-  const target = event.target.closest('button');
+  const button = event.target.closest('button');
 
-  if (!target || target.disabled) return;
+  if (!button || button.disabled) return;
 
-  if (target.dataset.page) {
-    showPage(target.dataset.page);
+  const d = button.dataset;
+
+  if (d.page) {
+    showPage(d.page);
     return;
   }
 
-  if (target.dataset.close) {
-    closeDialog(target.dataset.close);
+  if (d.close) {
+    closeDialog(d.close);
     return;
   }
 
-  if (target.dataset.view) {
-    openImage(target.dataset.view);
+  if (d.rating) {
+    setRating(d.rating);
     return;
   }
 
-  if (target.dataset.rating) {
-    setRating(target.dataset.rating);
+  if (d.view) {
+    viewImage(
+      d.view,
+      Boolean(button.closest('#adminDialog, #editorDialog'))
+    );
     return;
   }
 
-  if (target.hasAttribute('data-retry-public')) {
-    busy(target, loadPublic);
+  if (button.hasAttribute('data-retry')) {
+    busy(button, loadPublic);
     return;
   }
 
-  if (target.dataset.adminTab) {
-    adminTab = target.dataset.adminTab;
+  if (d.tab) {
+    tab = d.tab;
     renderAdmin();
     return;
   }
 
-  if (target.hasAttribute('data-add-item')) {
+  if (button.hasAttribute('data-add')) {
     openEditor();
     return;
   }
 
-  if (target.dataset.editItem) {
-    openEditor(target.dataset.editItem);
+  if (d.edit) {
+    openEditor(d.edit);
     return;
   }
 
-  if (target.dataset.deleteItem) {
-    deleteItem(target.dataset.deleteItem);
+  if (d.delete) {
+    deleting = {
+      table: tab,
+      id: d.delete
+    };
+
+    msg('confirmMessage');
+    openDialog('confirmDialog');
     return;
   }
 
-  if (target.dataset.clearSetting) {
-    const key = target.dataset.clearSetting;
+  if (d.clear) {
+    const key = d.clear;
 
-    $('setting-' + key).value = '';
+    $('field-' + key).value = '';
     $('upload-' + key).value = '';
 
-    previewFile(
+    preview(
       $('upload-' + key),
       'preview-' + key,
       'filename-' + key
     );
 
-    notify('กดบันทึกการตั้งค่าเพื่อนำรูปออก');
+    toast('กดบันทึกเพื่อนำรูปออก');
   }
 });
 
-/* ==================== RESOURCE CLEANUP ==================== */
-
 $('editorDialog').addEventListener('close', () => {
-  const preview = $('editorPreview');
-
-  if (preview?.dataset.objectUrl) {
-    URL.revokeObjectURL(preview.dataset.objectUrl);
-  }
-
-  $('editorFields').innerHTML = '';
+  cleanupPreviews($('editorFields'));
 });
 
 $('imageDialog').addEventListener('close', () => {
-  imageViewVersion++;
+  viewerVersion++;
   $('fullImage').removeAttribute('src');
 });
 
-$('confirmDialog').addEventListener('close', () => {
-  confirmAction = null;
-});
+document.addEventListener('DOMContentLoaded', icons);
 
-document.addEventListener('DOMContentLoaded', () => {
-  refreshIcons();
-});
-
-/* ==================== START APPLICATION ==================== */
+/* ---------- START WEBSITE ---------- */
 
 renderPublic();
 setRating(0);
@@ -3451,6 +2788,5 @@ showPage('home');
 loadPublic();
 
 </script>
-
 </body>
 </html>
